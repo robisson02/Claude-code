@@ -82,7 +82,7 @@ class ParcoursTest {
         appli = Appli((1..300).map { motDePasse("Site %03d".format(it)) })
         appli.ecrire("rechercher", "site 217"); appli.toucher("Site 217"); appli.doigt(); appli.toucher("modifier"); appli.ecrire("nom", "Zèbre"); appli.toucher("enregistrer")
         assertTrue("Zèbre" in appli.liste(), "la liste montre la fiche renommée : ${appli.liste()}"); assertTrue(FausseFenetre.ouvertes.isEmpty())
-        appli.toucher("sauvegarde", fois = 2); assertTrue(appli.la("sauvegarder")); appli.retour(); assertTrue("Zèbre" in appli.liste(), "au même endroit")
+        appli.toucher("sauvegarde", fois = 2); assertTrue(appli.la("activer")); appli.retour(); assertTrue("Zèbre" in appli.liste(), "au même endroit")
         appli.toucher("reglages", fois = 2); appli.retour(); assertTrue("Zèbre" in appli.liste())
     }
 }

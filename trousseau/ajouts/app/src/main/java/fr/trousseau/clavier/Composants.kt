@@ -395,7 +395,7 @@ private fun Fenetre(titre: String, texte: String, fermer: () -> Unit, boutons: @
 }
 
 /**
- * Pendant une à deux secondes de calcul : le chiffrement d'une sauvegarde. Un texte suffit, TalkBack le lit aussitôt : c'est
+ * Pendant quelques secondes de calcul : le chiffrement d'une sauvegarde. Un texte suffit, TalkBack le lit aussitôt : c'est
  * l'effet de paneTitle, une liveRegion ne se lit que si elle était déjà là avant de changer.
  */
 @Composable

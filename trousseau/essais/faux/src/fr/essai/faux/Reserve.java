@@ -1,15 +1,19 @@
 package fr.essai.faux;
 
 import android.content.Context;
+import android.net.Uri;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
+import android.util.Log;
+import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.KeyStore;
 import java.security.SecureRandom;
+import java.text.Normalizer;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
@@ -45,6 +49,9 @@ final class Reserve {
             if (avant.getJSONObject(i).getLong("id") != fiche.getLong("id")) apres.put(avant.get(i));
         if (fiche.has("visible")) apres.put(fiche);
         Files.write(fichier(c, "coffre.json"), apres.toString().getBytes(StandardCharsets.UTF_8));
+        if (suivie(c)) new Thread(() -> {
+            try { ecrire(c); } catch (Exception e) { Log.e("FAUX", "la sauvegarde ne suit pas", e); }
+        }).start();
     }
 
     private static Path fichier(Context c, String nom) { return c.getFilesDir().toPath().resolve(nom); }
@@ -84,29 +91,50 @@ final class Reserve {
 
     static JSONObject ouvrir(JSONObject fiche, byte[] cle) throws Exception { return dechiffrer(fiche.getString("scelle"), cle); }
 
-    // ----- la sauvegarde : le même format que Trousseau, le contenu mis à part -----
+    // ----- la sauvegarde : le même principe que Trousseau, sans la page -----
 
-    static String sauvegarder(Context c, byte[] cle, String phrase) throws Exception {
-        JSONArray t = lire(c);
+    /** Ce qui ferme une sauvegarde. « cle », celle du fichier, reste ici : elle sert à le refaire sans empreinte. */
+    static JSONObject poser(byte[] cleDuCoffre, String question, String reponse, String motDePasse) throws Exception {
+        String sel = Base64.encodeToString(hasard(16), Base64.NO_WRAP), cle = Base64.encodeToString(hasard(32), Base64.NO_WRAP);
+        JSONObject cles = new JSONObject().put("coffre", Base64.encodeToString(cleDuCoffre, Base64.NO_WRAP)).put("fichier", cle);
+        return new JSONObject().put("question", question).put("salt", sel).put("cles", chiffrer(cles, derivee(reponse, motDePasse, sel))).put("cle", cle);
+    }
+
+    static void suivre(Context c, Uri fichier, JSONObject serrure) throws Exception {
+        Files.write(fichier(c, "sauvegarde.json"), serrure.put("adresse", fichier.toString()).toString().getBytes(StandardCharsets.UTF_8));
+        ecrire(c);
+    }
+
+    static boolean suivie(Context c) { return Files.exists(fichier(c, "sauvegarde.json")); }
+
+    private static synchronized void ecrire(Context c) throws Exception {
+        JSONObject s = new JSONObject(new String(Files.readAllBytes(fichier(c, "sauvegarde.json")), StandardCharsets.UTF_8));
+        JSONObject contenu = new JSONObject().put("fiches", lire(c));
+        byte[] cle = Base64.decode((String) s.remove("cle"), 0);
+        Uri adresse = Uri.parse((String) s.remove("adresse"));
+        s.put("format", "trousseau-page").put("contenu", Clavier.defaut().equals("clair") ? contenu.toString() : chiffrer(contenu, cle));
+        try (OutputStream o = c.getContentResolver().openOutputStream(adresse, "wt")) { o.write(s.toString().getBytes(StandardCharsets.UTF_8)); }
+    }
+
+    /** Lève une exception si la réponse ou le mot de passe n'est pas le bon. */
+    static JSONArray relire(JSONObject s, String reponse, String motDePasse) throws Exception {
+        JSONObject cles = dechiffrer(s.getString("cles"), derivee(reponse, motDePasse, s.getString("salt")));
+        JSONArray t = dechiffrer(s.getString("contenu"), Base64.decode(cles.getString("fichier"), 0)).getJSONArray("fiches");
         for (int i = 0; i < t.length(); i++) {
             JSONObject f = t.getJSONObject(i);
-            if (f.has("scelle")) f.put("clair", ouvrir(f, cle)).remove("scelle");
+            if (f.has("scelle")) f.put("clair", ouvrir(f, Base64.decode(cles.getString("coffre"), 0))).remove("scelle");
         }
-        String sel = Base64.encodeToString(hasard(16), Base64.NO_WRAP);
-        JSONObject contenu = new JSONObject().put("fiches", t);
-        return new JSONObject().put("format", "trousseau").put("v", 1).put("salt", sel)
-                .put("ct", Clavier.defaut().equals("clair") ? contenu.toString() : chiffrer(contenu, deLaPhrase(phrase, sel))).toString();
+        return t;
     }
 
-    /** Lève une exception si la phrase n'est pas la bonne. */
-    static JSONArray relire(String sauvegarde, String phrase) throws Exception {
-        JSONObject s = new JSONObject(sauvegarde);
-        return dechiffrer(s.getString("ct"), deLaPhrase(phrase, s.getString("salt"))).getJSONArray("fiches");
-    }
-
-    private static byte[] deLaPhrase(String phrase, String sel) throws Exception {
+    private static byte[] derivee(String reponse, String motDePasse, String sel) throws Exception {
         return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
-                .generateSecret(new PBEKeySpec(phrase.toCharArray(), Base64.decode(sel, 0), TOURS, 256)).getEncoded();
+                .generateSecret(new PBEKeySpec((net(reponse) + "\n" + net(motDePasse)).toCharArray(), Base64.decode(sel, 0), TOURS, 256)).getEncoded();
+    }
+
+    /** « Mamie Cœur » et « mamie coeur » sont la même réponse. */
+    private static String net(String texte) {
+        return Normalizer.normalize(texte, Normalizer.Form.NFKD).toLowerCase().replace("œ", "oe").replaceAll("[^\\p{L}\\p{N}]+", "");
     }
 
     private static String chiffrer(JSONObject o, byte[] cle) throws Exception {

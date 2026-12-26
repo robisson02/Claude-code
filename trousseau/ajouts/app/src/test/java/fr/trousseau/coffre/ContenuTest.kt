@@ -51,42 +51,42 @@ class ContenuTest {
     )
 
     @Test fun `sauvegarde, aller et retour`() {
-        val octets = Sauvegarde.chiffrer(fiches, phrase)
-        assertTrue(Sauvegarde.reconnait(octets))
+        val octets = AncienFichier.chiffrer(fiches, phrase)
+        assertTrue(AncienneSauvegarde.reconnait(octets))
         val texte = octets.decodeToString()
         assertTrue(texte, "\"format\":\"trousseau\"" in texte && "\"iter\":600000" in texte)
         assertFalse("Banque" in texte || "marie" in texte)
-        assertEquals(fiches, Sauvegarde.dechiffrer(octets, phrase))
-        assertEquals("é en deux morceaux", fiches, Sauvegarde.dechiffrer(octets, Normalizer.normalize(phrase, Normalizer.Form.NFD)))
-        assertThrows(Sauvegarde.MauvaisePhrase::class.java) { Sauvegarde.dechiffrer(octets, "$phrase.") }
+        assertEquals(fiches, AncienneSauvegarde.dechiffrer(octets, phrase))
+        assertEquals("é en deux morceaux", fiches, AncienneSauvegarde.dechiffrer(octets, Normalizer.normalize(phrase, Normalizer.Form.NFD)))
+        assertThrows(MauvaisSecret::class.java) { AncienneSauvegarde.dechiffrer(octets, "$phrase.") }
     }
 
     /** Fait par le code de docs/coffre/index.html (WebCrypto), avec le code « Clé d'été 2026 ! ». */
     private val duCoffreWeb = """{"v":1,"kdf":"PBKDF2-SHA256","iter":600000,"salt":"RKhWOirc5TeLIkfl4EoVhw==","iv":"4LZkD05dhqMRnj79","ct":"gsDifmUz9HuIeeCskj4Yu0kei1lavqHkei4kmXnSCxDUZGJuUHLYWAQQSakSJk0WGJ8ORLwljE5XF9l0WfprZDTq5pUMbCNItCfOKnK2I6Ad/rDKMPy8RI9c2cwmg2RPYzicLA53tD1M6tOxXOVi32tt4sEJOdcPhc5pxvyXFWFYIDddRxIX0VQQwZTeZA=="}"""
 
     @Test fun `deux sauvegardes de la meme phrase n'ont ni le meme sel ni le meme tirage`() {
-        val (une, autre) = List(2) { Json.parseToJsonElement(String(Sauvegarde.chiffrer(emptyList(), "une phrase assez longue"))).jsonObject }
+        val (une, autre) = List(2) { Json.parseToJsonElement(String(AncienFichier.chiffrer(emptyList(), "une phrase assez longue"))).jsonObject }
         for (champ in listOf("salt", "iv")) assertNotEquals(champ, une[champ], autre[champ])
     }
 
     @Test fun `les fichiers du coffre web se lisent aussi`() {
-        val lues = Sauvegarde.dechiffrer(duCoffreWeb.toByteArray(), "Clé d'été 2026 !")
+        val lues = AncienneSauvegarde.dechiffrer(duCoffreWeb.toByteArray(), "Clé d'été 2026 !")
         assertEquals(listOf(
             Contenu(Categorie.MOT_DE_PASSE, "Boutique Fictive", mapOf(Partie.MOT_DE_PASSE to "Az9!é€ x")),
             Contenu(Categorie.MOT_DE_PASSE, "Sans titre", mapOf(Partie.MOT_DE_PASSE to "autre-Mot_42")),
         ), lues)
-        assertThrows(Sauvegarde.MauvaisePhrase::class.java) { Sauvegarde.dechiffrer(duCoffreWeb.toByteArray(), "Cle d'ete 2026 !") }
+        assertThrows(MauvaisSecret::class.java) { AncienneSauvegarde.dechiffrer(duCoffreWeb.toByteArray(), "Cle d'ete 2026 !") }
     }
 
     @Test fun `un autre fichier est refuse avant de demander la phrase`() {
-        val bon = Sauvegarde.chiffrer(emptyList(), phrase).decodeToString()
+        val bon = AncienFichier.chiffrer(emptyList(), phrase).decodeToString()
         val mauvais = listOf("", "[]", "{}", "bonjour", "null", bon.replace("\"v\":1", "\"v\":2"), bon.replace("600000", "10"),
             bon.replace("600000", "999999999"), bon.replace("trousseau", "autre"), bon.replace("SHA256", "SHA1"),
             bon.replace(Regex("\"iv\":\"[^\"]+\""), "\"iv\":\"***\""), bon.dropLast(3))
-        for (m in mauvais) assertFalse(m, Sauvegarde.reconnait(m.toByteArray()))
+        for (m in mauvais) assertFalse(m, AncienneSauvegarde.reconnait(m.toByteArray()))
         val hasard = ByteArray(5000).also { SecureRandom().nextBytes(it) }
-        assertFalse(Sauvegarde.reconnait(hasard))
-        assertTrue(Sauvegarde.reconnait(bon.toByteArray()))
+        assertFalse(AncienneSauvegarde.reconnait(hasard))
+        assertTrue(AncienneSauvegarde.reconnait(bon.toByteArray()))
         assertTrue(Base64.getEncoder().encodeToString(hasard).isNotEmpty())
     }
 }

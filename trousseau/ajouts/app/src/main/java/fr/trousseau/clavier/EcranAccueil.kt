@@ -82,8 +82,10 @@ fun EcranAccueil(session: Session, gardien: Gardien, clavier: EtatClavier = suiv
         if (cherche) fiches.chercher(recherche) else fiches.filter { it.categorie == categorie }.parNom()
     }
     val activer = clavier != EtatClavier.PRET && !cherche
+    val sauvegarde by session.coffre.sauvegarde.etat.collectAsState()
+    val prevenir = fiches.isNotEmpty() && !cherche && sauvegarde?.alerte() == true
     val aider = fiches.isNotEmpty() && !activer && !cherche && !session.aideVue
-    val rangDesPastilles = listOf(activer, aider, nombreuses).count { it }
+    val rangDesPastilles = listOf(activer, prevenir, aider, nombreuses).count { it }
 
     val contexte = LocalContext.current
     val portee = rememberCoroutineScope()
@@ -119,6 +121,12 @@ fun EcranAccueil(session: Session, gardien: Gardien, clavier: EtatClavier = suiv
                 item { CoffreVide(session) }
                 return@LazyColumn
             }
+            if (prevenir) item { // sous vingt fiches, personne ne le verrait
+                Column {
+                    RangeeDeSauvegarde(session.coffre) { session.aller(Lieu.Sauvegarde) }
+                    Separateur()
+                }
+            }
             if (aider) item { Aide(session::aideComprise) }
             if (nombreuses) item("rechercher") {
                 val touches = LocalSoftwareKeyboardController.current
@@ -153,13 +161,10 @@ fun EcranAccueil(session: Session, gardien: Gardien, clavier: EtatClavier = suiv
                     LigneDeFiche(fiche, TEXTES.getValue(fiche.categorie).icone.takeIf { cherche }) { session.ouvrir(fiche, gardien) }
                 }
             }
-            if (!cherche) item {
+            if (!cherche && !prevenir) item {
                 Column(Modifier.padding(top = 24.dp)) {
                     Separateur()
-                    Rangee(
-                        "Sauvegarde", Modifier.repere("sauvegarde"), etatDeLaSauvegarde(session.derniereSauvegarde, fiches),
-                        icone = R.drawable.trousseau_sauvegarder, lignesDuDetail = 3,
-                    ) { session.aller(Lieu.Sauvegarde) }
+                    RangeeDeSauvegarde(session.coffre) { session.aller(Lieu.Sauvegarde) }
                 }
             }
         }

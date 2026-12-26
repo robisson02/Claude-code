@@ -60,7 +60,6 @@ class Session(app: Application) : AndroidViewModel(app) {
     var aMontrer by mutableStateOf<String?>(null)
     var aideVue by mutableStateOf(memo.aideVue)
         private set
-    val derniereSauvegarde get() = memo.derniereSauvegarde
 
     /** Tant que la personne n'a rien choisi : la première catégorie où il y a quelque chose. */
     fun categorie(fiches: List<Fiche>) =

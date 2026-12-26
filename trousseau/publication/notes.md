@@ -1,4 +1,4 @@
-**Votre clavier et votre coffre, dans une seule application.** Trousseau écrit sans fautes et garde vos mots de passe, vos cartes et vos e-mails, protégés par votre empreinte. Il n'a pas accès à Internet : rien ne sort de votre téléphone.
+**Votre clavier et votre coffre, dans une seule application.** Trousseau écrit sans fautes et garde vos mots de passe, vos cartes et vos e-mails, protégés par votre empreinte. Il n'a pas accès à Internet : vos fiches restent sur votre téléphone. Si vous activez la sauvegarde, il en garde aussi une copie chiffrée dans votre Google Drive.
 
 ### Installer, une seule fois
 
@@ -12,9 +12,18 @@ Votre téléphone doit déjà avoir un code d'écran et votre empreinte.
 
 Ensuite, vous pouvez réactiver le Bloqueur automatique.
 
+### Prévoir la perte du téléphone
+
+Dès votre première fiche, touchez **Sauvegarde** dans Trousseau, puis « Activer la sauvegarde ». Choisissez une question secrète, sa réponse et un mot de passe. Notez la réponse et le mot de passe sur un papier, puis choisissez Drive. Trousseau tient ensuite la copie à jour tout seul.
+
+- **Sur un ordinateur**, ouvrez « Sauvegarde Trousseau.html » sur [drive.google.com](https://drive.google.com), répondez à la question et donnez le mot de passe. Si la page ne s'affiche pas, téléchargez le fichier, puis ouvrez-le.
+- **Sur un nouveau téléphone**, installez Trousseau, puis touchez « Restaurer une sauvegarde ».
+
+Pour entrer dans votre compte Google sans le téléphone perdu, gardez aussi sur papier le mot de passe de ce compte et un [code de secours](https://myaccount.google.com/signinoptions/two-step-verification).
+
 ### Mettre à jour
 
-Touchez de nouveau **Trousseau.apk**, puis « Mettre à jour ». Vos fiches restent en place. Ne désinstallez pas Trousseau avant d'avoir fait une sauvegarde (Réglages › Sauvegarde) : vos fiches partiraient avec lui.
+Touchez de nouveau **Trousseau.apk**, puis « Mettre à jour ». Vos fiches restent en place. Ne désinstallez pas Trousseau sans avoir activé la sauvegarde : vos fiches partiraient avec lui.
 
 ---
 <sub>Version @VERSION@. [Code source exact de cette version](https://github.com/@DEPOT@/tree/@COMMIT@/trousseau), licence GPL 3.0, d'après [HeliBoard](https://github.com/HeliBorg/HeliBoard/tree/@HELIBOARD@).</sub>

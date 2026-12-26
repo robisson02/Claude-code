@@ -50,11 +50,12 @@ jobs:
       - name: Démarrage du téléphone simulé
         run: SORTIE=resultats "$ESSAIS/telephone.sh" ${{ matrix.api }} default
 
-      # Sans ce que le faux n'a pas : l'accueil du clavier (premiere_fois), le correcteur (site_intact), les réglages.
+      # Sans ce que le faux n'a pas : l'accueil du clavier (premiere_fois), le correcteur (site_intact), les réglages, et une
+      # sauvegarde qui réessaie quand Drive ne répond plus (sans_reseau).
       - name: Appli saine, tout doit réussir
         run: |
           python3 "$ESSAIS/pilote.py" --appli apk/Faux.apk --cible apk/Cible.apk --sortie resultats/sain \
-            --sauf premiere_fois,site_intact,reglages
+            --sauf premiere_fois,site_intact,reglages,sans_reseau
 
       - name: Défauts volontaires, chacun doit être vu
         run: |

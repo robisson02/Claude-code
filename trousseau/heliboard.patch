@@ -156,7 +156,7 @@ index 73f1a95de95fdddeca8cf8d41e225c9a59ae399b..5741fd79ec8ea9740d081b21b395ea1c
 +    <string name="ime_settings" translatable="false">Réglages du clavier (essai)</string>
  </resources>
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
-index 82e5e454ccc3de27bcdb91813f037bfd60e9c955..edecb8e35e6aeb170a8d497fcf99998392b71393 100644
+index 82e5e454ccc3de27bcdb91813f037bfd60e9c955..030251672ff51fdde546f879a2a130790913d580 100644
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
 @@ -8,19 +8,24 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
@@ -239,7 +239,7 @@ index 82e5e454ccc3de27bcdb91813f037bfd60e9c955..edecb8e35e6aeb170a8d497fcf999983
  
          <activity android:name=".spellcheck.SpellCheckerSettingsActivity"
                  android:theme="@style/platformActivityTheme"
-@@ -86,18 +99,23 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
+@@ -86,18 +99,28 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
              </intent-filter>
          </activity>
  
@@ -251,6 +251,11 @@ index 82e5e454ccc3de27bcdb91813f037bfd60e9c955..edecb8e35e6aeb170a8d497fcf999983
 +            android:theme="@style/EmpreinteActivityTheme"
 +            android:windowSoftInputMode="stateAlwaysHidden|adjustNothing"
 +            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"/>
++
++        <!-- Trousseau : réécrit la sauvegarde un peu après un changement du coffre -->
++        <service android:name="fr.trousseau.coffre.SauvegardeAutoService"
++            android:exported="false"
++            android:permission="android.permission.BIND_JOB_SERVICE"/>
 +
          <activity android:name="helium314.keyboard.keyboard.emoji.EmojiSearchActivity" android:exported="false"
              android:theme="@style/TransparentActivityTheme" android:excludeFromRecents="true" android:noHistory="true"
@@ -268,7 +273,7 @@ index 82e5e454ccc3de27bcdb91813f037bfd60e9c955..edecb8e35e6aeb170a8d497fcf999983
                  <action android:name="android.intent.action.LOCALE_CHANGED" />
              </intent-filter>
          </receiver>
-@@ -113,15 +131,16 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
+@@ -113,15 +136,16 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
                  android:resource="@xml/clipboard_provider_path"/>
          </provider>
  

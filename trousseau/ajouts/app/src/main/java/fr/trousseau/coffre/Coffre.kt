@@ -5,6 +5,7 @@
 // HeliBoard, et illisible tant que le téléphone redémarré n'a pas été déverrouillé.
 //   coffre.json : noms et informations visibles en clair, secrets scellés (Enveloppe)
 //   cle.bin     : la clé du coffre, emballée par la clé matérielle (CleCoffre)
+//   sauvegarde.json : où est la sauvegarde, et comment elle va (SauvegardeAuto)
 
 package fr.trousseau.coffre
 
@@ -14,15 +15,12 @@ import java.io.File
 import java.io.IOException
 import java.nio.file.Files
 import java.security.GeneralSecurityException
-import java.util.Base64
 import java.util.UUID
 import java.util.concurrent.Executors
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.builtins.MapSerializer
-import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 
 sealed interface EtatCoffre {
@@ -41,6 +39,7 @@ class Coffre internal constructor(contexte: Context) {
     private val arrierePlan = Executors.newSingleThreadExecutor()
     private val _etat = MutableStateFlow<EtatCoffre>(EtatCoffre.PasLu)
 
+    val sauvegarde = SauvegardeAuto(app, this)
     val etat: StateFlow<EtatCoffre> = _etat.asStateFlow()
     val fiches: List<Fiche> get() = (_etat.value as? EtatCoffre.Lu)?.fiches.orEmpty()
     fun fiche(id: String): Fiche? = fiches.firstOrNull { it.id == id }
@@ -48,8 +47,11 @@ class Coffre internal constructor(contexte: Context) {
     /** Lit le fichier si ce n'est pas déjà fait. Sans effet avant le premier déverrouillage du téléphone. */
     @Synchronized
     fun charger(): EtatCoffre {
-        if (_etat.value !is EtatCoffre.Lu && app.getSystemService(UserManager::class.java).isUserUnlocked)
+        if (_etat.value !is EtatCoffre.Lu && app.getSystemService(UserManager::class.java).isUserUnlocked) {
+            sauvegarde.charger()
             _etat.value = try { EtatCoffre.Lu(lire(fichier)) } catch (e: Exception) { EtatCoffre.Illisible }
+            arrierePlan.execute { sauvegarde.verifier() }
+        }
         return _etat.value
     }
 
@@ -69,22 +71,7 @@ class Coffre internal constructor(contexte: Context) {
     }
 
     /** Toutes les parties d'une fiche. Lève une GeneralSecurityException si elle est abîmée. */
-    fun ouvrir(cle: ByteArray, id: String): Contenu = ouvrir(cle, fiche(id) ?: throw GeneralSecurityException("Fiche absente"))
-
-    private fun ouvrir(cle: ByteArray, f: Fiche): Contenu {
-        val visibles = when (f.categorie) {
-            Categorie.MOT_DE_PASSE -> mapOf(Partie.IDENTIFIANT to f.visible)
-            Categorie.CARTE -> emptyMap()
-            Categorie.EMAIL -> mapOf(Partie.EMAIL to f.visible)
-        }.filterValues { it.isNotEmpty() }
-        val scellees = f.scelle?.let { scelle ->
-            Enveloppe.ouvrir(cle, f.id, scelle).puisEffacer {
-                try { Json.decodeFromString(SECRETS, it.decodeToString()) }
-                catch (e: IllegalArgumentException) { throw GeneralSecurityException("Fiche illisible") } // « e » cite le texte, donc le secret
-            }
-        }
-        return Contenu(f.categorie, f.nom, visibles + scellees.orEmpty())
-    }
+    fun ouvrir(cle: ByteArray, id: String): Contenu = (fiche(id) ?: throw GeneralSecurityException("Fiche absente")).ouvrir(cle)
 
     /** Avec une copie de la clé, que l'appelant ne peut plus effacer en route : à moitié effacée, elle scellerait des fiches perdues. */
     private inline fun <T> avecLaCle(cle: ByteArray, quoi: (ByteArray) -> T): T =
@@ -124,10 +111,9 @@ class Coffre internal constructor(contexte: Context) {
         }
     }
 
-    /** Tout le coffre en clair, pour une sauvegarde. D'une fiche abîmée, il reste ce qui se voit : elle n'empêche pas de sauver les autres. */
-    fun toutOuvrir(cle: ByteArray): List<Contenu> = avecLaCle(cle) { copie ->
-        fiches.map { try { ouvrir(copie, it) } catch (e: GeneralSecurityException) { ouvrir(copie, it.copy(scelle = null)) } }
-    }
+    /** De quoi fermer une sauvegarde de ce coffre. Quelques secondes de calcul : jamais sur le fil principal. */
+    fun preparerSauvegarde(cle: ByteArray, question: String, reponse: String, motDePasse: String): Preparee =
+        avecLaCle(cle) { Preparee(PageDeSauvegarde.poser(question, reponse, motDePasse, it), sauvegarde.empreinteDeLaCle()) }
 
     class Bilan(val ajoutees: Int, val dejaLa: Int)
 
@@ -142,7 +128,7 @@ class Coffre internal constructor(contexte: Context) {
             val memeNom = HashMap<Triple<Categorie, String, String>, MutableList<Int>>() // leurs places dans « resultat »
             fun ajouter(f: Fiche) { memeNom.getOrPut(Triple(f.categorie, f.nom, f.visible)) { mutableListOf() } += resultat.size; resultat += f }
             fiches.forEach(::ajouter)
-            val connues = fiches.mapNotNullTo(HashSet()) { try { ouvrir(copie, it) } catch (e: GeneralSecurityException) { null } }
+            val connues = fiches.mapNotNullTo(HashSet()) { try { it.ouvrir(copie) } catch (e: GeneralSecurityException) { null } }
             for (c in contenus.map { it.propre() }) {
                 if (c in connues) continue
                 val jumelles = memeNom[Triple(c.categorie, c.nom, c.visible)].orEmpty()
@@ -170,6 +156,7 @@ class Coffre internal constructor(contexte: Context) {
      */
     fun abandonnerSecretsPerdus() = changer { fiches ->
         val perdue = cle.preparer(coffreVide = false) == EtatCle.ClePerdue // ici, et pas avant : rien ne peut être scellé entre-temps
+        if (perdue && fiches.any { it.scelle != null }) sauvegarde.garder()
         fiches.map { if (perdue && it.scelle != null) it.copy(scelle = null) else it }
     }
 
@@ -180,6 +167,7 @@ class Coffre internal constructor(contexte: Context) {
     @Synchronized
     fun mettreDeCoteFichierIllisible() {
         if (charger() != EtatCoffre.Illisible) return
+        sauvegarde.garder()
         val cote = generateSequence(1) { it + 1 }.map { File(dossier, "coffre-illisible-$it.json") }.first { !it.exists() }
         Files.move(fichier.toPath(), cote.toPath())
         _etat.value = EtatCoffre.Lu(emptyList())
@@ -187,11 +175,8 @@ class Coffre internal constructor(contexte: Context) {
 
     private fun nouvelId() = UUID.randomUUID().toString()
 
-    private fun sceller(cle: ByteArray?, c: Contenu, id: String): Fiche {
-        val scelle = if (c.aSceller.isEmpty()) null
-            else Json.encodeToString(SECRETS, c.aSceller).toByteArray().puisEffacer { Enveloppe.sceller(requireNotNull(cle), id, it) }
-        return Fiche(id, c.categorie, c.nom, c.visible, scelle, modifiee = System.currentTimeMillis())
-    }
+    private fun sceller(cle: ByteArray?, c: Contenu, id: String) =
+        Fiche(id, c.categorie, c.nom, c.visible, c.sceller(cle, id), modifiee = System.currentTimeMillis())
 
     @Synchronized
     private fun changer(quoi: (List<Fiche>) -> List<Fiche>) {
@@ -200,6 +185,7 @@ class Coffre internal constructor(contexte: Context) {
         if (fiches == lu.fiches) return
         ecrire(fichier, fiches)
         _etat.value = EtatCoffre.Lu(fiches)
+        arrierePlan.execute { sauvegarde.verifier() }
     }
 
     companion object {
@@ -216,16 +202,9 @@ class Coffre internal constructor(contexte: Context) {
 
 // ---- le fichier ----
 
-@Serializable
-private class FicheRangee(
-    val id: String, val categorie: Categorie, val nom: String, val visible: String, val scelle: String? = null,
-    val modifiee: Long = 0, val utilisee: Long = 0, val applis: List<String> = emptyList(),
-)
-
 @Serializable private class CoffreRange(val v: Int, val fiches: List<FicheRangee>)
 
 private const val VERSION = 1
-private val SECRETS = MapSerializer(Partie.serializer(), String.serializer())
 
 /**
  * Un fichier absent est un coffre vide ; tout le reste (abîmé, version plus récente) est une erreur. Un champ inconnu aussi :
@@ -235,14 +214,8 @@ private fun lire(fichier: File): List<Fiche> {
     val octets = lireSIlExiste(fichier) ?: return emptyList()
     val range = Json.decodeFromString<CoffreRange>(octets.decodeToString())
     check(range.v == VERSION) { "version ${range.v}" }
-    return range.fiches.map {
-        Fiche(it.id, it.categorie, it.nom, it.visible, it.scelle?.let(Base64.getDecoder()::decode), it.modifiee, it.utilisee, it.applis)
-    }
+    return range.fiches.map { it.fiche() }
 }
 
-private fun ecrire(fichier: File, fiches: List<Fiche>) {
-    val range = CoffreRange(VERSION, fiches.map {
-        FicheRangee(it.id, it.categorie, it.nom, it.visible, it.scelle?.let(Base64.getEncoder()::encodeToString), it.modifiee, it.utilisee, it.applis)
-    })
-    ecrireDUnBloc(fichier, Json.encodeToString(range).toByteArray())
-}
+private fun ecrire(fichier: File, fiches: List<Fiche>) =
+    ecrireDUnBloc(fichier, Json.encodeToString(CoffreRange(VERSION, fiches.map { it.rangee() })).toByteArray())

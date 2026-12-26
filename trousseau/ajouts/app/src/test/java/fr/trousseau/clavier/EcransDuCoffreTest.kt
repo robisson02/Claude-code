@@ -4,6 +4,7 @@ package fr.trousseau.clavier
 import android.app.AlertDialog
 import android.app.KeyguardManager
 import androidx.lifecycle.ViewModelProvider
+import fr.trousseau.coffre.AncienFichier
 import fr.trousseau.coffre.Categorie
 import fr.trousseau.coffre.Coffre
 import fr.trousseau.coffre.Demande
@@ -11,9 +12,8 @@ import fr.trousseau.coffre.EtatCle
 import fr.trousseau.coffre.EtatCoffre
 import fr.trousseau.coffre.FausseFenetre
 import fr.trousseau.coffre.FauxMagasin
-import fr.trousseau.coffre.Fiche
 import fr.trousseau.coffre.InviteEmpreinte
-import fr.trousseau.coffre.Sauvegarde
+import fr.trousseau.coffre.toutOuvrir
 import helium314.keyboard.settings.SettingsActivity
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -23,8 +23,6 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowAlertDialog
 import java.io.File
-import java.time.LocalDate
-import java.time.ZoneId
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -139,9 +137,9 @@ class EcransDuCoffreTest {
         banc = Banc { EcranSauvegarde(coffre, gardien) {} }
         val en = ViewModelProvider(banc.activite)[SauvegardeEnCours::class.java]
         FauxRangement.installer(File(app.cacheDir, "rangement"))
-        en.lire(FauxRangement.fichier("s.json", Sauvegarde.chiffrer(Fiches.toutes, "quatre mots pour ouvrir")))
+        en.lire(FauxRangement.fichier("s.json", AncienFichier.chiffrer(Fiches.toutes, "quatre mots pour ouvrir")))
         banc.attendre("la phrase demandée") { "Phrase de la sauvegarde" in banc.textes() }
-        banc.taper("phrase", "quatre mots pour ouvrir")
+        banc.taper("mot_de_passe", "quatre mots pour ouvrir")
         banc.toucher("continuer")
         banc.attendre("l'explication") { ShadowAlertDialog.getLatestAlertDialog()?.isShowing == true }
         assertEquals(EtatCle.SansVerrouillage.message, shadowOf(ShadowAlertDialog.getLatestAlertDialog()).message.toString())
@@ -165,24 +163,13 @@ class EcransDuCoffreTest {
         coffre = Appli.telephone(Fiches.toutes)
         val lieux = mutableListOf<Lieu>()
         banc = Banc { Reglages({ lieux += it }) { finis++ } }
-        for (texte in listOf("Touches, thème, correction", "Jamais faite", "Version 1.0",
+        for (texte in listOf("Touches, thème, correction", "Pas encore activée", "Version 1.0",
             "Gardez toujours un code sur l'écran de verrouillage : le retirer efface la clé du coffre.")) assertTrue(texte in banc.textes(), texte)
         banc.toucher("sauvegarde"); banc.toucher("licences"); banc.toucher("Retour")
         assertEquals(listOf(Lieu.Sauvegarde, Lieu.Licences), lieux); assertEquals(1, finis)
         banc.toucher("reglages_clavier")
         assertEquals(SettingsActivity::class.java.name, shadowOf(banc.activite).nextStartedActivity.component!!.className)
         assertNull(shadowOf(banc.activite).nextStartedActivity)
-    }
-
-    @Test fun `la date de la derniere sauvegarde`() {
-        coffre = Appli.telephone(emptyList()); banc = Banc { }
-        fun le(jour: LocalDate) = jour.atTime(18, 30).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        fun fiche(modifiee: Long) = Fiche("a", Categorie.EMAIL, "Perso", "marie@exemple.fr", null, modifiee)
-        val premier = le(LocalDate.of(2026, 12, 1))
-        assertEquals("Jamais faite", etatDeLaSauvegarde(0, listOf(fiche(premier))))
-        assertEquals("Faite le 1er décembre 2026", etatDeLaSauvegarde(premier, listOf(fiche(premier - 1), fiche(premier))))
-        assertEquals("Faite le 1er décembre 2026, des fiches ont changé depuis", etatDeLaSauvegarde(premier, listOf(fiche(premier + 1))))
-        assertEquals("Faite le 11 août 2027", etatDeLaSauvegarde(le(LocalDate.of(2027, 8, 11)), emptyList()))
     }
 
     @Test fun `la licence dit ou trouver le code`() {

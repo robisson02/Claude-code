@@ -37,16 +37,16 @@ class FuitesTest : BancCoffre() {
         val erreurs = mutableListOf<Throwable>()
         fun essayer(bloc: () -> Unit) { try { bloc() } catch (e: Exception) { erreurs += e } }
         val ids = listOf(banque, carte, courriel).map { coffre.enregistrer(cle, null, it).id }
-        val octets = Sauvegarde.chiffrer(coffre.toutOuvrir(cle), "Kravolin et Tulipe")
+        val octets = AncienFichier.chiffrer(coffre.toutOuvrir(cle), "Kravolin et Tulipe")
         val etat = coffre.etat.value
         essayer { coffre.enregistrer(null, null, banque) }
         essayer { coffre.enregistrer(ByteArray(32), null, carte) }
         essayer { coffre.ouvrir(ByteArray(32), ids[0]) }
         essayer { coffre.ouvrir(cle, "absente") }
-        essayer { Sauvegarde.dechiffrer(octets, "Kravolin") }
-        essayer { Sauvegarde.dechiffrer(octets.copyOf(80), "Kravolin et Tulipe") }
+        essayer { AncienneSauvegarde.dechiffrer(octets, "Kravolin") }
+        essayer { AncienneSauvegarde.dechiffrer(octets.copyOf(80), "Kravolin et Tulipe") }
         File("$fichier.neuf").mkdirs(); essayer { coffre.enregistrer(cle, null, banque) }; File("$fichier.neuf").delete()
-        coffre.importer(cle, Sauvegarde.dechiffrer(octets, "Kravolin et Tulipe"))
+        coffre.importer(cle, AncienneSauvegarde.dechiffrer(octets, "Kravolin et Tulipe"))
         fichier.writeText(fichier.readText().drop(1)); essayer { relancer(); coffre.enregistrer(cle, null, banque) }
         assertEquals(8, erreurs.size)
         for (e in erreurs) sansValeur("erreur", e.stackTraceToString())

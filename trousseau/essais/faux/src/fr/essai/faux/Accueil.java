@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.PersistableBundle;
+import android.provider.DocumentsContract;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
@@ -26,9 +27,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.crypto.AEADBadTagException;
@@ -53,7 +52,7 @@ public class Accueil extends Activity {
 
     private LinearLayout page, bas;
     private int genre;
-    private String aEnregistrer; // la sauvegarde, chiffrée, pendant que la personne choisit l'endroit
+    private JSONObject serrure; // celle de la sauvegarde, pendant que la personne choisit l'endroit
 
     @Override
     protected void onCreate(Bundle etat) {
@@ -178,24 +177,44 @@ public class Accueil extends Activity {
 
     // ----- la sauvegarde -----
 
+    private static final Object[][] QUESTION = {{"question", "Question secrète", R.id.question}},
+            REPONSES = {{"reponse", "Réponse", R.id.reponse}, {"mot_de_passe", "Mot de passe de la sauvegarde", R.id.mot_de_passe}};
+
     private void sauvegarde() {
         ecran("Sauvegarde", false);
-        if (Reserve.lire(this).length() > 0) bouton(page, R.id.sauvegarder, "Faire une sauvegarde", () -> phrase(p ->
-                empreinte("Faire une sauvegarde", () -> { }, cle -> {
-                    aEnregistrer = Reserve.sauvegarder(this, cle, p);
-                    startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                            .setType("application/json").putExtra(Intent.EXTRA_TITLE, "trousseau-" + LocalDate.now() + ".json"), CHOISIR_ENDROIT);
-                })));
-        bouton(page, R.id.restaurer, "Restaurer une sauvegarde", () -> startActivityForResult(
-                new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), CHOISIR_FICHIER));
+        if (Reserve.suivie(this)) texte(page, "À jour");
+        else if (Reserve.lire(this).length() > 0) bouton(page, R.id.activer, "Activer la sauvegarde", () -> {
+            ecran("Activer la sauvegarde", true);
+            Map<String, EditText> champs = saisies(QUESTION, REPONSES);
+            bouton(bas, R.id.continuer, "Continuer", () -> empreinte("Préparer la sauvegarde", () -> { }, cle -> {
+                serrure = Reserve.poser(cle, dit(champs, "question"), dit(champs, "reponse"), dit(champs, "mot_de_passe"));
+                ecran("Dans Google Drive", false);
+                bouton(page, R.id.endroit, "Choisir l'endroit", () -> startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE).setType("text/html").putExtra(Intent.EXTRA_TITLE, "Sauvegarde Trousseau.html")
+                        .putExtra(DocumentsContract.EXTRA_INITIAL_URI, DRIVE), CHOISIR_ENDROIT));
+            }));
+        });
+        bouton(page, R.id.restaurer, "Restaurer une sauvegarde", () -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(DocumentsContract.EXTRA_INITIAL_URI, DRIVE), CHOISIR_FICHIER));
     }
 
-    private interface AvecPhrase { void faire(String phrase) throws Exception; }
+    private static final Uri DRIVE = DocumentsContract.buildRootUri("com.google.android.apps.docs.storage", "acc=1");
 
-    private void phrase(AvecPhrase suite) {
-        ecran("Sauvegarde", true);
-        EditText e = champ(page, R.id.phrase, "Phrase de la sauvegarde", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-        bouton(bas, R.id.continuer, "Continuer", () -> suite.faire(e.getText().toString()));
+    private Map<String, EditText> saisies(Object[][]... lesquelles) {
+        Map<String, EditText> champs = new LinkedHashMap<>();
+        for (Object[][] groupe : lesquelles) for (Object[] c : groupe)
+            champs.put((String) c[0], champ(page, (int) c[2], (String) c[1], InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD));
+        return champs;
+    }
+
+    private static String dit(Map<String, EditText> champs, String lequel) { return champs.get(lequel).getText().toString(); }
+
+    /** Tenir désormais à jour ce fichier-là. */
+    private void suivre(Uri fichier) throws Exception {
+        getContentResolver().takePersistableUriPermission(fichier, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        Reserve.suivre(this, fichier, serrure);
+        sauvegarde();
+        message("Sauvegarde activée.", "Essayez-la maintenant.");
     }
 
     @Override
@@ -204,26 +223,27 @@ public class Accueil extends Activity {
         if (resultat != RESULT_OK) return;
         Uri fichier = rendu.getData();
         oser(() -> {
-            if (demande == CHOISIR_ENDROIT) {
-                try (OutputStream o = getContentResolver().openOutputStream(fichier)) { o.write(aEnregistrer.getBytes(StandardCharsets.UTF_8)); }
-                sauvegarde();
-                message("Sauvegarde enregistrée.", "Vérifiez que vous avez noté la phrase.");
-                return;
-            }
-            String lu;
-            try (InputStream i = getContentResolver().openInputStream(fichier)) { lu = new String(i.readAllBytes(), StandardCharsets.UTF_8); }
-            phrase(p -> {
+            if (demande == CHOISIR_ENDROIT) { suivre(fichier); return; }
+            JSONObject lu;
+            try (InputStream i = getContentResolver().openInputStream(fichier)) { lu = new JSONObject(new String(i.readAllBytes(), StandardCharsets.UTF_8)); }
+            ecran("Restaurer une sauvegarde", true);
+            texte(page, lu.getString("question"));
+            Map<String, EditText> champs = saisies(REPONSES);
+            bouton(bas, R.id.continuer, "Continuer", () -> {
+                String reponse = dit(champs, "reponse"), motDePasse = dit(champs, "mot_de_passe");
                 JSONArray t;
-                try { t = Reserve.relire(lu, p); }
-                catch (AEADBadTagException e) { texte(page, "Cette phrase n'ouvre pas ce fichier."); return; }
+                try { t = Reserve.relire(lu, reponse, motDePasse); }
+                catch (AEADBadTagException e) { texte(page, "La réponse ou le mot de passe n'est pas le bon."); return; }
                 empreinte("Restaurer une sauvegarde", () -> { }, cle -> {
                     for (int i = 0; i < t.length(); i++) {
                         JSONObject f = t.getJSONObject(i), clair = (JSONObject) f.remove("clair");
                         if (clair != null) Reserve.sceller(f, clair, cle);
                         Reserve.ranger(this, f);
                     }
+                    serrure = Reserve.poser(cle, lu.getString("question"), reponse, motDePasse);
                     liste();
-                    message("Sauvegarde restaurée.", t.length() + " fiches ajoutées.");
+                    new AlertDialog.Builder(this).setTitle("Sauvegarde restaurée.").setMessage(t.length() + " fiches ajoutées.")
+                            .setPositiveButton("Continuer", (d, n) -> oser(() -> suivre(fichier))).setNegativeButton("Non", null).show();
                 });
             });
         });

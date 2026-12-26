@@ -32,7 +32,7 @@ class RestaurationTest : BancCoffre() {
     }
     private fun fiche(nom: String, parties: String, categorie: String = "MOT_DE_PASSE") = """{"categorie":"$categorie","nom":"$nom","parties":{$parties}}"""
     private fun fiches(vararg f: String) = """{"fiches":[${f.joinToString(",")}]}"""
-    private fun lue(clair: String) = Sauvegarde.dechiffrer(boite(clair), phrase)
+    private fun lue(clair: String) = AncienneSauvegarde.dechiffrer(boite(clair), phrase)
     private fun importer(cle: ByteArray, contenus: List<Contenu>) = coffre.importer(cle, contenus).let { listOf(it.ajoutees, it.dejaLa) }
 
     // ----- ce qui arrive vraiment à une sauvegarde -----
@@ -40,7 +40,7 @@ class RestaurationTest : BancCoffre() {
     /** Faits par la vraie page docs/coffre dans Chromium ; les mots de passe sont ceux que la page affichait. */
     @Test fun `les exports de la vraie page web`() {
         fun fichier(nom: String) = File("src/test/resources/$nom").readBytes()
-        val lues = Sauvegarde.dechiffrer(fichier("coffre-web.json"), "Clé d'été à Noël 2026")
+        val lues = AncienneSauvegarde.dechiffrer(fichier("coffre-web.json"), "Clé d'été à Noël 2026")
         assertEquals(listOf(
             mdp("Banque des Exemples", "lv0P=bH^"),
             mdp("Boutique \"Exemple\" \\ <b>", "79R5+ZvgBqphsl3_EIXGhZ#95_JIGj#xWUT#%lenS=t74TmequcDU~Hj$&$2+pAO"),
@@ -55,16 +55,16 @@ class RestaurationTest : BancCoffre() {
             coffre.toutOuvrir(cle).filter { it.nom.startsWith("Banque") }.map { it.parties[Partie.MOT_DE_PASSE] }.toSet())
         // La page n'arrange pas les accents du code : créé avec des « é » en deux morceaux, il doit s'ouvrir quand même.
         for (forme in Normalizer.Form.entries) assertEquals("$forme", "9DqB7kZL8sbba\$q+",
-            Sauvegarde.dechiffrer(fichier("coffre-web-nfd.json"), Normalizer.normalize("Clé d'été à Noël 2026", forme)).single().parties[Partie.MOT_DE_PASSE])
+            AncienneSauvegarde.dechiffrer(fichier("coffre-web-nfd.json"), Normalizer.normalize("Clé d'été à Noël 2026", forme)).single().parties[Partie.MOT_DE_PASSE])
     }
 
     /** Ce qui ne se voit pas en recopiant la phrase notée sur un papier ne doit pas enfermer la personne dehors. */
     @Test fun `une phrase retapee avec d'autres espaces ou une autre apostrophe`() {
-        val octets = Sauvegarde.chiffrer(listOf(banque.propre()), "  l'été à  la mer\u00A0! ")
+        val octets = AncienFichier.chiffrer(listOf(banque.propre()), "  l'été à  la mer\u00A0! ")
         for (p in listOf("l'été à la mer !", "l’été à la mer\u202F!", " l'e\u0301te\u0301 a\u0300 la  mer ! "))
-            assertEquals(p, listOf(banque.propre()), Sauvegarde.dechiffrer(octets, p))
+            assertEquals(p, listOf(banque.propre()), AncienneSauvegarde.dechiffrer(octets, p))
         for (p in listOf("l'ete a la mer !", "L'été à la mer !", "l'été à la mer", ""))
-            assertThrows(p, Sauvegarde.MauvaisePhrase::class.java) { Sauvegarde.dechiffrer(octets, p) }
+            assertThrows(p, MauvaisSecret::class.java) { AncienneSauvegarde.dechiffrer(octets, p) }
     }
 
     @Test fun `une fiche abimee n'empeche pas de sauvegarder les autres`() {
@@ -124,7 +124,7 @@ class RestaurationTest : BancCoffre() {
         relancer()
         assertEquals(contenus.take(100).map { it.propre() }, coffre.toutOuvrir(cle))
         for ((a, b) in contenus.take(100) zip coffre.toutOuvrir(cle)) assertEquals(a.parties[Partie.MOT_DE_PASSE], b.parties[Partie.MOT_DE_PASSE])
-        assertEquals(contenus.map { it.propre() }, Sauvegarde.dechiffrer(Sauvegarde.chiffrer(contenus, phrase), phrase))
+        assertEquals(contenus.map { it.propre() }, AncienneSauvegarde.dechiffrer(AncienFichier.chiffrer(contenus, phrase), phrase))
         for (c in contenus) assertEquals(c.propre(), c.propre().propre())
     }
 
@@ -133,13 +133,13 @@ class RestaurationTest : BancCoffre() {
     @Test fun `sauvegarde abimee n'importe ou, jamais un contenu faux`() {
         val bonne = boite(fiches(fiche("Banque", """"MOT_DE_PASSE":"abc"""")))
         val attendu = listOf(mdp("Banque", "abc").propre())
-        assertEquals(attendu, Sauvegarde.dechiffrer(bonne, phrase))
+        assertEquals(attendu, AncienneSauvegarde.dechiffrer(bonne, phrase))
         val essais = bonne.indices.step(4).map { i -> bonne.copyOf().also { it[i] = (it[i].toInt() xor 1).toByte() } } +
             bonne.indices.step(11).map(bonne::copyOf)
         for (o in essais) try {
-            assertEquals(attendu, Sauvegarde.dechiffrer(o, phrase)) // un octet sans importance
-        } catch (e: Sauvegarde.MauvaisePhrase) {
-        } catch (e: Sauvegarde.FichierInconnu) {
+            assertEquals(attendu, AncienneSauvegarde.dechiffrer(o, phrase)) // un octet sans importance
+        } catch (e: MauvaisSecret) {
+        } catch (e: FichierInconnu) {
         }
     }
 
@@ -148,15 +148,15 @@ class RestaurationTest : BancCoffre() {
         for (clair in listOf("", "null", "[]", "{}", """{"fiches":{}}""", """{"fiches":[$profond""", """{"x":$profond,"fiches":[]}""",
             fiches(fiche("Maison", """"MOT_DE_PASSE":"a"""", "WIFI")), fiches(fiche("Maison", """"REMARQUE":"a"""")),
             fiches(fiche("Maison", """"MOT_DE_PASSE":null""")), """{"items":[{"title":"a","pw":"b"}]}""")) {
-            val e = assertThrows(clair.take(60), Sauvegarde.FichierInconnu::class.java) { lue(clair) }
+            val e = assertThrows(clair.take(60), FichierInconnu::class.java) { lue(clair) }
             assertEquals("rien du contenu dans l'erreur", null, e.message ?: e.cause)
         }
-        assertFalse(Sauvegarde.reconnait("{\"v\":1,\"x\":$profond".toByteArray()))
-        assertFalse(Sauvegarde.reconnait(profond.toByteArray()))
+        assertFalse(AncienneSauvegarde.reconnait("{\"v\":1,\"x\":$profond".toByteArray()))
+        assertFalse(AncienneSauvegarde.reconnait(profond.toByteArray()))
         for (tours in listOf("2147483647", "99999999999999999999", "-600000", "0", "99999", "null")) {
             val octets = String(boite(fiches())).replace("100000", tours).toByteArray()
-            assertFalse(tours, Sauvegarde.reconnait(octets))
-            assertThrows(Sauvegarde.FichierInconnu::class.java) { Sauvegarde.dechiffrer(octets, phrase) }
+            assertFalse(tours, AncienneSauvegarde.reconnait(octets))
+            assertThrows(FichierInconnu::class.java) { AncienneSauvegarde.dechiffrer(octets, phrase) }
         }
     }
 
@@ -179,7 +179,7 @@ class RestaurationTest : BancCoffre() {
         assertEquals(listOf(6, 0), importer(cle, lues))
         relancer()
         assertEquals(listOf(0, 6), importer(cle, lues))
-        assertEquals(lues, Sauvegarde.dechiffrer(Sauvegarde.chiffrer(coffre.toutOuvrir(cle), phrase), phrase))
+        assertEquals(lues, AncienneSauvegarde.dechiffrer(AncienFichier.chiffrer(coffre.toutOuvrir(cle), phrase), phrase))
     }
 
     // ----- la taille -----
@@ -187,7 +187,7 @@ class RestaurationTest : BancCoffre() {
     @Test fun `trente mille fiches dans une sauvegarde hostile`() {
         val octets = boite(fiches(*Array(30_000) { fiche("n$it", """"MOT_DE_PASSE":"$it"""") }))
         assertTrue("l'appli lit jusqu'à 5 Mo", octets.size < 5_000_000)
-        val lues = Sauvegarde.dechiffrer(octets, phrase)
+        val lues = AncienneSauvegarde.dechiffrer(octets, phrase)
         val cle = cle()
         val debut = System.nanoTime()
         assertEquals(listOf(30_000, 0), importer(cle, lues))

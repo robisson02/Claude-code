@@ -102,7 +102,7 @@ private fun Endroit(session: Session, gardien: Gardien) {
     session.echec?.let { Message(it, InviteEmpreinte.PLUS_DE_PLACE) { session.echec = null } }
     session.abimee?.let { fiche ->
         Confirmation(
-            "Fiche abîmée", "« ${fiche.nom} » ne peut plus être ouverte. Supprimez-la, puis restaurez une sauvegarde ou écrivez-la de nouveau.",
+            "Fiche abîmée", "« ${fiche.nom} » ne peut plus être ouverte. Restaurez d'abord une sauvegarde, puis supprimez-la.",
             "Supprimer", "Garder", fermer = { session.abimee = null },
         ) { session.supprimer(fiche.id) }
     }

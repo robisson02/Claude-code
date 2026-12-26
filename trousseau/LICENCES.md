@@ -20,4 +20,6 @@ Les textes complets sont dans l'application (Réglages › Licences et crédits)
 | Reconnaissance des emojis | Mathias Bynens | MIT | `mit.txt` |
 | Saisie bengalie Khipro | rank_coder | MIT | `mit.txt` |
 
+Chaque sauvegarde contient sa propre page, sous GPL 3.0, et ces deux polices réduites aux caractères du français, sous leur licence.
+
 Un morceau nouveau dans l'application s'ajoute ici **et** dans `Licences.kt`, avec son texte dans `licences/`.

@@ -95,6 +95,11 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Page de la sauvegarde, écrite par le code de l'application
+        run: |
+          python3 trousseau/page/composer.py | cmp - trousseau/ajouts/app/src/main/assets/sauvegarde.html
+          node trousseau/page/essayer.mjs "trousseau/build/heliboard/app/build/essais/Sauvegarde Trousseau.html" captures chrome msedge firefox
+
       - name: Clé de signature
         uses: actions/cache/restore@v6
         with:
@@ -142,6 +147,37 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  # Ce que verra, sur son ordinateur, une personne qui a perdu son téléphone.
+  page:
+    name: Page de la sauvegarde, ${{ matrix.systeme }}
+    runs-on: ${{ matrix.systeme }}
+    timeout-minutes: 15
+    concurrency:
+      group: trousseau-page-${{ matrix.systeme }}-${{ github.ref }}
+      cancel-in-progress: true
+    cache-mode: none
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { systeme: windows-latest, navigateurs: chrome msedge firefox }
+          - { systeme: macos-latest, navigateurs: safari }
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Dans de vrais navigateurs
+        run: node trousseau/page/essayer.mjs exemple captures ${{ matrix.navigateurs }}
+
+      - name: Captures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: page-${{ matrix.systeme }}
+          path: captures
+          retention-days: 30
+
   telephone:
     name: Téléphone simulé, Android ${{ matrix.android }}
     needs: apk
@@ -185,6 +221,10 @@ jobs:
           if [ -f apk/Ancienne.apk ]; then MISE_A_JOUR=(--ancienne apk/Ancienne.apk); fi
           python3 trousseau/essais/pilote.py --appli apk/Trousseau.apk --cible apk/Cible.apk --sortie resultats "${MISE_A_JOUR[@]}"
 
+      # Ce que le téléphone a rangé dans son Drive (un Drive de rechange) s'ouvre sur un ordinateur.
+      - name: Sauvegardes du téléphone, dans un vrai navigateur
+        run: for f in resultats/drive/*.html; do node trousseau/page/essayer.mjs "$f" resultats/drive chrome; done
+
       # Même en cas d'échec : captures (celles de resultats/hote montrent aussi les écrans protégés), description des
       # fenêtres au moment de chaque panne, journal complet du téléphone et de l'émulateur. Rien que des fiches inventées.
       - name: Captures, fenêtres et journaux
@@ -197,7 +237,7 @@ jobs:
 
   publier:
     name: Publication
-    needs: [apk, telephone]
+    needs: [apk, page, telephone]
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-24.04
     timeout-minutes: 15

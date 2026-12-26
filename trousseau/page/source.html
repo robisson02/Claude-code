@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<!--
+  SAUVEGARDE CHIFFRÉE DE TROUSSEAU
+  Vous lisez ces lignes ? Ce site montre le fichier sans l'ouvrir.
+  1. Téléchargez-le : la flèche vers le bas, en haut à droite.
+  2. Ouvrez le fichier téléchargé : il s'affiche dans votre navigateur.
+  3. Répondez à votre question et donnez votre mot de passe.
+-->
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@EMPREINTE@'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<title>Sauvegarde Trousseau</title>
+<!--
+  SPDX-License-Identifier: GPL-3.0-only
+  La page que Trousseau écrit autour des fiches chiffrées. Elle se suffit à elle-même et n'envoie rien : la règle ci-dessus
+  (Content-Security-Policy) lui interdit toute connexion. Le format est décrit dans fr/trousseau/coffre/PageDeSauvegarde.kt.
+  Polices Young Serif (© 2023 The Young Serif Project Authors) et Plus Jakarta Sans (© 2020 The Plus Jakarta Sans Project
+  Authors), réduites aux lettres du français, licence SIL Open Font License 1.1. Icône Lucide, licence ISC.
+-->
+<style>
+@font-face{font-family:"Young Serif";src:url(data:font/woff2;base64,@YOUNG_SERIF@) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400 700;src:url(data:font/woff2;base64,@JAKARTA@) format("woff2")}
+</style>
+<style>
+:root{color-scheme:light dark;--fond:#F8F4E8;--carte:#FFFEFA;--encre:#1D2725;--doux:#6B675E;--ligne:#E1D9C6;--trait:#C5A572;--texte2:#7A5F2E;--survol:#F2EDDF;--bouton:#103534;--surbouton:#FFFEFA;--alerte:#A4402E}
+@media (prefers-color-scheme:dark){:root{--fond:#092727;--carte:#103534;--encre:#FFFEFA;--doux:#C9C3B2;--ligne:#3A625F;--texte2:#E8DAC0;--survol:#1F4A47;--bouton:#C5A572;--surbouton:#092727;--alerte:#F2B8AC}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.2;text-wrap:balance}
+.bande{background:#092727;color:#F8F4E8;border-bottom:1px solid #C5A572}
+.bande>div{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;max-width:760px;margin:0 auto;padding:22px max(20px,env(safe-area-inset-right)) 22px max(20px,env(safe-area-inset-left))}
+.bande svg{flex:none;width:38px;height:38px;color:#C5A572}
+.bande .nom{flex:1 1 200px}
+.bande h1{font-size:28px}
+.bande p{font-size:15px;color:#E8DAC0}
+main{max-width:760px;margin:0 auto;padding:32px max(20px,env(safe-area-inset-right)) 64px max(20px,env(safe-area-inset-left))}
+.feuille{max-width:480px;margin:0 auto;padding:28px;background:var(--carte);border:1px solid var(--ligne);border-radius:12px}
+.feuille>*+*{margin-top:20px}
+.question{font-size:24px;overflow-wrap:anywhere}
+label{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+input{width:100%;height:50px;padding:0 14px;border:1px solid var(--ligne);border-radius:12px;background:var(--carte);color:inherit;font:inherit}
+input:focus{outline:2px solid var(--trait);outline-offset:0;border-color:var(--trait)}
+.aide{margin-top:6px;font-size:14px;color:var(--doux)}
+.alerte{color:var(--alerte);font-weight:600}
+.avec{position:relative}
+.avec input{padding-right:104px}
+.avec button{position:absolute;right:4px;top:4px;height:42px}
+button{height:42px;padding:0 14px;border:1px solid transparent;border-radius:12px;background:none;color:var(--texte2);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+button:hover{background:var(--survol)}
+button:focus-visible{outline:2px solid var(--trait);outline-offset:2px}
+.principal{width:100%;height:52px;background:var(--bouton);color:var(--surbouton)}
+.principal:hover{background:var(--bouton);opacity:.92}
+.principal:disabled{opacity:.6;cursor:wait}
+.bande button{border-color:#C5A572;color:#E8DAC0}
+.bande button:hover{background:#1F4A47}
+section{margin-top:36px}
+section h2{font-size:22px;margin-bottom:12px}
+article{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:16px 8px 10px 18px}
+article+article{margin-top:10px}
+article h3{font-size:17px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;padding-right:10px}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 8px;padding:6px 0;border-top:1px solid var(--ligne)}
+h3+.ligne{margin-top:10px}
+.valeur{flex:1 1 130px;padding:3px 0}
+.valeur span{display:block;font-size:13px;color:var(--doux)}
+.valeur b{font-weight:500;overflow-wrap:anywhere;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.valeur .code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-weight:400}
+.gestes{display:flex;flex:none;margin-left:auto}
+.rien{margin-top:28px;color:var(--doux)}
+.presse{position:fixed;top:0;left:0;opacity:0}
+.pied{max-width:480px;margin:18px auto 0;font-size:14px;color:var(--doux);text-align:center}
+@media print{.bande button,.gestes,#chercher{display:none}}
+</style>
+</head>
+<body>
+<header class="bande"><div>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+  <div class="nom"><h1>Trousseau</h1><p id="quand">Votre sauvegarde chiffrée</p></div>
+  <button type="button" id="refermer" hidden>Fermer</button>
+</div></header>
+<main>
+  <div class="feuille" id="avant">
+    <h2 class="question">Ouvrez ce fichier dans votre navigateur.</h2>
+    <p>Téléchargez-le sur votre ordinateur, puis ouvrez-le avec Chrome, Edge, Firefox ou Safari.</p>
+    <p class="aide">Il y est déjà ouvert ? Il est donc incomplet : téléchargez-le de nouveau. S'il l'est toujours, Google Drive garde ses versions des 30 derniers jours : clic droit sur le fichier, « Informations sur le fichier », puis « Gérer les versions ».</p>
+  </div>
+  <div class="feuille" id="fermee" hidden>
+    <div>
+      <h2 class="question" id="question"></h2>
+    </div>
+    <div>
+      <label for="reponse">Votre réponse</label>
+      <input id="reponse" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="aide">
+    </div>
+    <div>
+      <label for="motdepasse">Mot de passe de la sauvegarde</label>
+      <div class="avec">
+        <input id="motdepasse" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="aide">
+        <button type="button" id="voir" aria-pressed="false">Afficher</button>
+      </div>
+      <p class="aide" id="aide">Dans les deux, les majuscules, les accents et les espaces ne comptent pas.</p>
+    </div>
+    <p id="message" role="alert" hidden></p>
+    <button type="button" class="principal" id="ouvrir">Ouvrir</button>
+  </div>
+  <p class="pied" id="pied" hidden>Rien n'est envoyé sur Internet : tout se passe dans cette page.</p>
+  <div id="ouverte" hidden>
+    <label for="chercher">Rechercher</label>
+    <input id="chercher" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div id="liste"></div>
+    <p class="rien" id="rien" role="status" hidden>Aucune fiche trouvée.</p>
+  </div>
+</main>
+<script type="application/json" id="donnees">@DONNEES@</script>
+<script>
+(() => {
+  'use strict'
+  const $ = id => document.getElementById(id)
+  const MINUTES = 5
+  const TITRES = { MOT_DE_PASSE: 'Mots de passe', CARTE: 'Cartes', EMAIL: 'E-mails' }
+  const NOMS = {
+    IDENTIFIANT: 'Identifiant', MOT_DE_PASSE: 'Mot de passe', NUMERO: 'Numéro', EXPIRATION: 'Expiration', CVC: 'Code au dos',
+    TITULAIRE: 'Titulaire', EMAIL: 'Adresse e-mail',
+  }
+  const SECRETS = ['MOT_DE_PASSE', 'NUMERO', 'CVC']
+
+  // ----- le chiffrement : l'exact contraire de fr/trousseau/coffre/PageDeSauvegarde.kt -----
+
+  const utf8 = texte => new TextEncoder().encode(texte)
+  const octets = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0))
+  const cleAes = brute => crypto.subtle.importKey('raw', brute, 'AES-GCM', false, ['decrypt'])
+  const dechiffrer = async (cle, boite, lien) => new Uint8Array(await crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: boite.subarray(0, 12), additionalData: utf8(lien) }, cle, boite.subarray(12)))
+  const lire = clair => JSON.parse(new TextDecoder().decode(clair))
+
+  const SIGNES = { 'œ': 'oe', 'æ': 'ae', 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ı': 'i', 'ß': 'ss', '°': 'o' }
+  const simple = texte => Array.from(texte.normalize('NFKD'), c => c.toLowerCase()).join('')
+    .replace(/[\p{M}\p{Cf}]+/gu, '').replace(/[œæøłđıß°]/g, c => SIGNES[c])
+  const reponseNette = texte => simple(texte).replace(/[^\p{L}\p{N}]+/gu, '')
+  const motDePasseNet = texte => simple(texte).replace(/[\t\n\v\f\r\p{Z}]+/gu, '').replace(/’/g, "'")
+
+  async function ouvrirLaBoite(boite, reponse, motDePasse) {
+    const phrase = utf8(reponseNette(reponse) + '\n' + motDePasseNet(motDePasse))
+    const base = await crypto.subtle.importKey('raw', phrase, 'PBKDF2', false, ['deriveBits'])
+    const derivee = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: octets(boite.salt), iterations: boite.iter }, base, 256)
+    const entete = [boite.format, boite.v, 'cles', boite.kdf, boite.iter, boite.salt, boite.question].join('|')
+    const cles = await dechiffrer(await cleAes(derivee), octets(boite.cles), entete)
+    const [duCoffre, duFichier] = await Promise.all([cleAes(cles.subarray(0, 32)), cleAes(cles.subarray(32, 64))])
+    let clair
+    try { clair = await dechiffrer(duFichier, octets(boite.contenu), [boite.format, boite.v, 'contenu', boite.cles].join('|')) }
+    catch { throw new Error('abîmé') } // et non le mot de passe : il vient d'ouvrir « cles »
+    const contenu = lire(clair)
+    const fiches = await Promise.all(contenu.fiches.map(async fiche => {
+      const parties = {}
+      if (fiche.categorie === 'MOT_DE_PASSE') parties.IDENTIFIANT = fiche.visible
+      if (fiche.categorie === 'EMAIL') parties.EMAIL = fiche.visible
+      let manque = ''
+      if (fiche.scelle) {
+        const scelle = octets(fiche.scelle)
+        try {
+          if (scelle[0] !== 1) throw new Error('version')
+          Object.assign(parties, lire(await dechiffrer(duCoffre, scelle.subarray(1), 'trousseau|1|' + fiche.id)))
+        } catch { manque = 'Cette fiche est abîmée : le reste ne peut plus être lu.' }
+      } else if (fiche.categorie !== 'EMAIL') manque = 'Le reste avait déjà été perdu quand la sauvegarde a été faite.'
+      return { nom: fiche.nom, categorie: fiche.categorie, fin: fiche.visible, parties, manque }
+    }))
+    return { quand: contenu.quand, fiches }
+  }
+
+  // ----- l'écran -----
+
+  const faire = (balise, classe, texte) => {
+    const e = document.createElement(balise)
+    if (classe) e.className = classe
+    if (texte != null) e.textContent = texte
+    return e
+  }
+  const bouton = (texte, nom, action) => {
+    const b = faire('button', '', texte)
+    b.type = 'button'
+    b.setAttribute('aria-label', nom)
+    b.addEventListener('click', () => action(b))
+    return b
+  }
+  const sansAccents = texte => simple(texte).replace(/’/g, "'")
+
+  const grouper = numero => /^3[47]/.test(numero)
+    ? [numero.slice(0, 4), numero.slice(4, 10), numero.slice(10)].filter(Boolean).join(' ')
+    : numero.replace(/(.{4})(?=.)/g, '$1 ')
+  const montrer = (partie, valeur) => partie === 'NUMERO' ? grouper(valeur)
+    : partie === 'EXPIRATION' ? valeur.replace(/^(\d\d)\/20(\d\d)$/, '$1/$2') : valeur
+  const cacher = (partie, fin) => partie === 'NUMERO' ? '•••• ' + fin : partie === 'CVC' ? '•••' : '••••••••'
+
+  // L'ancienne façon d'abord : elle marche aussi dans l'aperçu de Google Drive, qui refuse la nouvelle.
+  function deposer(texte) {
+    const zone = faire('textarea', 'presse')
+    zone.value = texte
+    zone.readOnly = true
+    document.body.append(zone)
+    zone.select()
+    let fait = false
+    try { fait = document.execCommand('copy') } catch { /* il y a l'autre façon */ }
+    zone.remove()
+    return fait
+  }
+  let copie = false
+  async function copier(texte, b) {
+    let fait = deposer(texte)
+    b.focus()
+    if (!fait) try { await navigator.clipboard.writeText(texte); fait = true } catch { /* il reste « Afficher » */ }
+    if (fait) copie = true
+    b.textContent = fait ? 'Copié' : 'Non copié'
+    setTimeout(() => { b.textContent = 'Copier' }, 2500)
+  }
+
+  function ligne(fiche, partie, valeur) {
+    const l = faire('div', 'ligne')
+    const v = faire('div', 'valeur')
+    const secrete = SECRETS.includes(partie)
+    const texte = faire('b', partie === 'MOT_DE_PASSE' ? 'code' : '', secrete ? cacher(partie, fiche.fin) : montrer(partie, valeur))
+    v.append(faire('span', '', NOMS[partie]), texte)
+    const gestes = faire('div', 'gestes')
+    const de = `${NOMS[partie]}, ${fiche.nom}`
+    if (secrete) gestes.append(bouton('Afficher', 'Afficher : ' + de, b => {
+      const voila = b.textContent === 'Afficher'
+      texte.textContent = voila ? montrer(partie, valeur) : cacher(partie, fiche.fin)
+      b.textContent = voila ? 'Masquer' : 'Afficher'
+      b.setAttribute('aria-label', b.textContent + ' : ' + de)
+    }))
+    gestes.append(bouton('Copier', 'Copier : ' + de, b => copier(valeur, b)))
+    l.append(v, gestes)
+    return l
+  }
+
+  function article(fiche) {
+    const a = faire('article')
+    a.append(faire('h3', '', fiche.nom))
+    for (const partie of Object.keys(NOMS)) if (fiche.parties[partie]) a.append(ligne(fiche, partie, fiche.parties[partie]))
+    if (fiche.manque) a.append(faire('p', 'aide', fiche.manque))
+    return a
+  }
+
+  let limite = 0
+  let ouverture = 0
+  const toucher = () => { limite = Date.now() + MINUTES * 60000 }
+
+  function afficher({ quand, fiches }) {
+    const ordre = new Intl.Collator('fr', { sensitivity: 'base', numeric: false })
+    fiches.sort((a, b) => ordre.compare(a.nom, b.nom))
+    const jour = new Date(quand).toLocaleString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+    $('quand').textContent = `Sauvegarde du ${jour}, ${fiches.length} fiche${fiches.length > 1 ? 's' : ''}`
+    const groupes = Object.keys(TITRES).map(categorie => {
+      const s = faire('section')
+      s.append(faire('h2', '', TITRES[categorie]))
+      const lignes = fiches.filter(f => f.categorie === categorie).map(f => ({ a: article(f), ou: sansAccents(f.nom + ' ' + f.fin) }))
+      s.append(...lignes.map(l => l.a))
+      return { s, lignes }
+    })
+    $('liste').append(...groupes.map(g => g.s))
+    const filtrer = () => {
+      const mots = sansAccents($('chercher').value).split(/\s+/).filter(Boolean)
+      let vues = 0
+      for (const g of groupes) {
+        let ici = 0
+        for (const l of g.lignes) if (!(l.a.hidden = !mots.every(m => l.ou.includes(m)))) ici++
+        g.s.hidden = !ici
+        vues += ici
+      }
+      $('rien').hidden = vues > 0
+    }
+    $('chercher').oninput = filtrer
+    filtrer()
+    for (const id of ['fermee', 'pied']) $(id).hidden = true
+    for (const id of ['ouverte', 'refermer']) $(id).hidden = false
+    $('reponse').value = $('motdepasse').value = ''
+    scrollTo(0, 0)
+    $('chercher').focus()
+    toucher()
+  }
+
+  function dire(texte, alerte) {
+    $('message').textContent = texte || ''
+    $('message').className = alerte ? 'alerte' : 'aide'
+    $('message').hidden = !texte
+  }
+
+  function fermer(pourquoi) {
+    ouverture++
+    $('chercher').oninput = null
+    $('chercher').value = $('reponse').value = $('motdepasse').value = ''
+    $('liste').textContent = ''
+    $('quand').textContent = 'Votre sauvegarde chiffrée'
+    for (const id of ['ouverte', 'refermer', 'rien']) $(id).hidden = true
+    for (const id of ['fermee', 'pied']) $(id).hidden = false
+    voir(false)
+    dire(pourquoi)
+    $('ouvrir').disabled = false
+    $('reponse').focus()
+  }
+
+  function voir(oui) {
+    $('motdepasse').type = oui ? 'text' : 'password'
+    $('voir').textContent = oui ? 'Masquer' : 'Afficher'
+    $('voir').setAttribute('aria-pressed', oui)
+  }
+
+  function arreter(titre, texte) {
+    $('avant').textContent = ''
+    $('avant').append(faire('h2', 'question', titre), faire('p', '', texte))
+    $('avant').hidden = false
+    $('fermee').hidden = $('pied').hidden = true
+  }
+
+  const VERSIONS = 'Téléchargez-le de nouveau. S\'il l\'est toujours, Google Drive garde ses versions des 30 derniers jours : clic droit sur le fichier, « Informations sur le fichier », puis « Gérer les versions ».'
+  let boite
+  try {
+    boite = JSON.parse($('donnees').textContent)
+    if (!boite.contenu) throw new Error('vide')
+  } catch {
+    return arreter('Ce fichier est incomplet.', VERSIONS)
+  }
+  if (!window.crypto || !crypto.subtle)
+    return arreter('Ce navigateur ne peut pas ouvrir la sauvegarde.',
+      'Enregistrez ce fichier sur un ordinateur, puis ouvrez-le avec Chrome, Edge, Firefox ou Safari, à jour.')
+
+  $('avant').hidden = true
+  $('question').textContent = boite.question
+  $('voir').addEventListener('click', () => { voir($('motdepasse').type === 'password'); $('motdepasse').focus() })
+  $('refermer').addEventListener('click', () => {
+    if (copie) deposer(' ') // le dernier secret copié ne doit pas rester à coller sur l'ordinateur d'un autre
+    copie = false
+    fermer()
+  })
+  // Pas de vrai formulaire : dans une page isolée, comme l'aperçu de Google Drive, le navigateur peut les bloquer.
+  for (const champ of ['reponse', 'motdepasse']) $(champ).addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('ouvrir').click() }
+  })
+  $('ouvrir').addEventListener('click', async () => {
+    if ($('ouvrir').disabled) return
+    if (!reponseNette($('reponse').value)) { dire('Écrivez votre réponse.', true); return $('reponse').focus() }
+    if (!motDePasseNet($('motdepasse').value)) { dire('Écrivez le mot de passe de la sauvegarde.', true); return $('motdepasse').focus() }
+    const moi = ++ouverture
+    $('ouvrir').disabled = true
+    dire('Ouverture…')
+    try {
+      const contenu = await ouvrirLaBoite(boite, $('reponse').value, $('motdepasse').value)
+      if (moi === ouverture) { dire(); afficher(contenu) }
+    } catch (erreur) {
+      if (moi !== ouverture) return
+      dire(erreur.name === 'OperationError' ? 'La réponse ou le mot de passe n\'est pas le bon.'
+        : erreur.message === 'abîmé' ? 'C\'est la bonne réponse et le bon mot de passe, mais ce fichier est abîmé. ' + VERSIONS
+          : 'La sauvegarde n\'a pas pu être ouverte. Essayez avec un autre navigateur.', true)
+      $('motdepasse').focus()
+    } finally {
+      if (moi === ouverture) $('ouvrir').disabled = false
+    }
+  })
+  for (const geste of ['pointerdown', 'keydown', 'input', 'wheel', 'touchmove']) addEventListener(geste, toucher, { passive: true })
+  setInterval(() => {
+    const ecrit = $('reponse').value || $('motdepasse').value
+    if (Date.now() > limite && (ecrit || !$('ouverte').hidden))
+      fermer(`${ecrit ? 'Effacé' : 'Refermée'} après ${MINUTES} minutes sans rien toucher.`)
+  }, 1000)
+  addEventListener('pagehide', () => fermer()) // « Page précédente » ne doit pas la montrer de nouveau
+  fermer()
+})()
+</script>
+</body>
+</html>

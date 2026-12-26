@@ -5,11 +5,13 @@ import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.database.Cursor
+import android.database.MatrixCursor
 import android.net.Uri
 import android.os.Bundle
 import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
+import android.provider.OpenableColumns
 import android.util.SparseArray
 import android.view.View
 import android.view.ViewGroup
@@ -112,6 +114,7 @@ class Banc(contenu: @Composable () -> Unit) {
     fun contenu(repere: String) = champ(repere).config[SemanticsProperties.EditableText].text
     /** Le curseur y est, donc le clavier est ouvert. */
     fun ecrit(repere: String) = champ(repere).config[SemanticsProperties.Focused]
+    fun poserLeCurseur(repere: String) { champ(repere).config[SemanticsActions.RequestFocus].action!!(); Ecran.attendre() }
     fun taper(repere: String, texte: String) {
         champ(repere).config[SemanticsActions.SetText].action!!(AnnotatedString(texte))
         Ecran.attendre()
@@ -189,11 +192,13 @@ class Banc(contenu: @Composable () -> Unit) {
 
 /** Un endroit où ranger des fichiers, comme ceux que propose Android, et qui peut mal se conduire. */
 class FauxRangement : ContentProvider() {
-    enum class Conduite { NORMALE, NE_GARDE_RIEN, GARDE_LA_MOITIE, PLEIN, REFUSE, REND_NUL, EN_RETARD, LENT, SANS_WT, NE_REND_RIEN }
+    /** SANS_COUPER : il écrit par-dessus sans raccourcir. HORS_LIGNE : il ne répond à rien. */
+    enum class Conduite { NORMALE, NE_GARDE_RIEN, GARDE_LA_MOITIE, PLEIN, REFUSE, REND_NUL, EN_RETARD, LENT, SANS_WT, NE_REND_RIEN, SANS_COUPER, HORS_LIGNE }
 
     override fun openFile(adresse: Uri, mode: String): ParcelFileDescriptor? {
         val fichier = File(dossier, adresse.lastPathSegment!!)
         val ailleurs = File(dossier, "ailleurs")
+        if (conduite == Conduite.HORS_LIGNE) throw FileNotFoundException("hors ligne")
         if (mode == "r") {
             if (!fichier.exists() || conduite == Conduite.NE_REND_RIEN) throw FileNotFoundException("absent")
             when (conduite) {
@@ -205,6 +210,7 @@ class FauxRangement : ContentProvider() {
             return ParcelFileDescriptor.open(fichier, ParcelFileDescriptor.MODE_READ_ONLY)
         }
         modes += mode
+        avantLEcriture()
         val ecriture = ParcelFileDescriptor.MODE_WRITE_ONLY or ParcelFileDescriptor.MODE_CREATE
         return when (conduite) {
             Conduite.REFUSE -> throw SecurityException("endroit protégé")
@@ -212,7 +218,8 @@ class FauxRangement : ContentProvider() {
             Conduite.PLEIN -> ParcelFileDescriptor.open(File("/dev/full"), ParcelFileDescriptor.MODE_WRITE_ONLY)
             Conduite.NE_GARDE_RIEN, Conduite.GARDE_LA_MOITIE, Conduite.EN_RETARD -> ParcelFileDescriptor.open(ailleurs, ecriture)
             Conduite.SANS_WT -> if (mode != "w") throw IllegalArgumentException("mode inconnu : $mode") else ParcelFileDescriptor.open(fichier, ecriture)
-            Conduite.NORMALE, Conduite.LENT, Conduite.NE_REND_RIEN -> ParcelFileDescriptor.open(fichier, ParcelFileDescriptor.parseMode(mode))
+            Conduite.SANS_COUPER -> ParcelFileDescriptor.open(fichier, ecriture)
+            else -> ParcelFileDescriptor.open(fichier, ParcelFileDescriptor.parseMode(mode))
         }
     }
 
@@ -224,31 +231,40 @@ class FauxRangement : ContentProvider() {
     }
 
     override fun onCreate() = true
-    override fun query(u: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?): Cursor? = null
+    override fun query(u: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?): Cursor? =
+        if (conduite == Conduite.HORS_LIGNE) null else MatrixCursor(p).apply {
+            addRow(p!!.map { if (it == OpenableColumns.SIZE) File(dossier, u.lastPathSegment!!).length() else noms[u.lastPathSegment] ?: u.lastPathSegment })
+        }
     override fun getType(u: Uri): String? = null
     override fun insert(u: Uri, v: ContentValues?): Uri? = null
     override fun delete(u: Uri, s: String?, a: Array<String>?) = 0
     override fun update(u: Uri, v: ContentValues?, s: String?, a: Array<String>?) = 0
 
     companion object {
-        private const val AUTORITE = "essai.rangement"
+        const val GOOGLE_DRIVE = "com.google.android.apps.docs.storage"
+        private lateinit var autorite: String
         lateinit var dossier: File
         var conduite = Conduite.NORMALE
         private var lectures = 0
         val modes = mutableListOf<String>()
+        /** Les noms donnés depuis un autre appareil : le document, lui, garde son adresse. */
+        val noms = mutableMapOf<String, String>()
+        /** Ce qui arrive pendant que quelqu'un écrit ici. */
+        var avantLEcriture: () -> Unit = {}
 
-        fun installer(ou: File) {
-            Robolectric.setupContentProvider(FauxRangement::class.java, AUTORITE)
+        fun installer(ou: File, autorite: String = "essai.rangement") {
+            this.autorite = autorite
+            Robolectric.setupContentProvider(FauxRangement::class.java, autorite)
             dossier = ou.apply { deleteRecursively(); mkdirs() }
             conduite = Conduite.NORMALE
             lectures = 0
-            modes.clear()
+            modes.clear(); noms.clear(); avantLEcriture = {}
         }
 
         /** Comme le fait la fenêtre d'Android : le fichier existe déjà, vide sauf si on en a choisi un ancien. */
         fun fichier(nom: String, octets: ByteArray = ByteArray(0)): Uri {
             File(dossier, nom).writeBytes(octets)
-            return DocumentsContract.buildDocumentUri(AUTORITE, nom)
+            return DocumentsContract.buildDocumentUri(autorite, nom)
         }
         fun lire(nom: String): ByteArray? = File(dossier, nom).takeIf { it.exists() }?.readBytes()
     }

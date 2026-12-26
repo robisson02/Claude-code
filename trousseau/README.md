@@ -5,7 +5,8 @@ Un clavier et un coffre dans la même application, pour un téléphone comme le 
 - le clavier libre [HeliBoard](https://github.com/HeliBorg/HeliBoard), avec le correcteur français de [`correcteur/`](../correcteur/) ;
 - un coffre chiffré qui garde mots de passe, cartes et adresses e-mail, et les écrit dans le champ ouvert après l'empreinte.
 
-L'application n'a pas accès à Internet. Elle s'installe, puis se met à jour, toujours depuis la même adresse :
+L'application n'a pas accès à Internet. Sa sauvegarde, chiffrée, est un fichier que l'appli Google Drive du téléphone envoie elle-même ; il
+s'ouvre sur un ordinateur avec la réponse à une question et un mot de passe. Trousseau s'installe, puis se met à jour, toujours depuis la même adresse :
 <https://github.com/robisson02/Claude-code/releases/download/trousseau/Trousseau.apk> (marche à suivre dans
 [la page de la version](https://github.com/robisson02/Claude-code/releases/tag/trousseau)).
 
@@ -20,6 +21,7 @@ Le code complet n'est pas dans ce dépôt : seulement ce qui change par rapport 
 | `preparer.sh`, `regenerer.sh` | du dépôt vers un arbre de travail complet, et retour |
 | `tester.sh`, `tests/` | les essais sur ordinateur |
 | `essais/` | les essais sur téléphone simulé |
+| `page/` | la page de la sauvegarde, celle qui s'ouvre sur un ordinateur, et ses essais dans de vrais navigateurs |
 | `construire-apk.sh`, `publication/` | l'APK signé ; la clé, la comparaison avec la version publiée, la publication |
 | `LICENSE`, `LICENCES.md` | GPL 3.0, et les licences de tout ce que l'application contient |
 
@@ -74,6 +76,16 @@ python3 trousseau/essais/pilote.py --appli trousseau/build/Trousseau.apk --cible
 un texte change, mettre à jour la table `REPERES`, en haut du même fichier. `outillage-essais.yml` surveille le pilote lui-même : il doit
 réussir sur une fausse appli saine (`essais/faux/`) et voir les défauts qu'on y met exprès.
 
+**La page de la sauvegarde** : `page/source.html`, dont `page/composer.py` fait `app/src/main/assets/sauvegarde.html`, polices comprises. Le
+format du fichier est décrit en tête de `page/fabriquer.py`, qui en écrit un sans rien du code de l'application.
+
+```sh
+node trousseau/page/essayer.mjs exemple captures chrome firefox      # avec chromedriver et geckodriver dans PATH
+```
+
+Un changement de format rendrait illisibles les sauvegardes déjà faites : garder de quoi lire les anciennes, dans l'application **et** dans
+la page. Celle-ci voyage avec les données, et une sauvegarde garde la page de la version qui l'a écrite.
+
 ## Construire l'APK chez soi
 
 ```sh
@@ -86,8 +98,8 @@ Sans clé, le script s'arrête avant de compiler. Un APK signé ainsi ne s'insta
 ## Publier
 
 Envoyer un changement de `trousseau/` sur la branche principale suffit. `trousseau-apk.yml` lance les essais sur ordinateur et construit l'APK
-signé, joue `pilote.py` avec ce fichier sur Android 14, 16 et 17 (mise à jour depuis la version publiée comprise), puis publie **ce même
-fichier**, si tout a réussi. Une autre branche fait la même chose sans publier. Captures d'écran, journaux et `mapping.txt` (pour lire un
+signé, ouvre la page de la sauvegarde dans les navigateurs de Windows, de macOS et de Linux, joue `pilote.py` avec ce fichier sur Android 14,
+16 et 17 (mise à jour depuis la version publiée comprise), puis publie **ce même fichier**, si tout a réussi. Une autre branche fait la même chose sans publier. Captures d'écran, journaux et `mapping.txt` (pour lire un
 rapport de plantage) restent attachés à l'exécution, 30 et 90 jours.
 
 La version publiée n'est jamais sans fichier : le nouveau est envoyé et relu sous un autre nom, puis les deux noms sont échangés. Si la machine
@@ -133,7 +145,8 @@ s'installerait sur le téléphone si la personne la téléchargeait.
 
 L'application installée continue de marcher, mais ne peut plus être mise à jour. Une fois sûr de la perte (l'entretien, relancé, échoue encore) :
 
-1. Sur le téléphone, d'abord : Réglages › Sauvegarde › Faire une sauvegarde, et noter la phrase. Le fichier survit à la désinstallation.
+1. Sur le téléphone, d'abord : Sauvegarde, l'activer si ce n'est pas fait, attendre « À jour », et l'ouvrir une fois sur un ordinateur.
+   Le fichier survit à la désinstallation.
 2. Sur GitHub, supprimer la version « Trousseau » et son étiquette `trousseau`. C'est ce qui autorise une nouvelle clé.
 3. Actions › APK de Trousseau › Run workflow, sur la branche principale. L'adresse ne répond pas tant que ce n'est pas fini.
 4. Sur le téléphone : désinstaller Trousseau, installer la nouvelle version, puis « Restaurer une sauvegarde ».

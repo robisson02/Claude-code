@@ -50,7 +50,7 @@ class ComposantsRendu : Rendu() {
                             Rangee(nom, detail = detail) {}
                             Separateur()
                         }
-                        Rangee("Sauvegarde", detail = "Jamais faite", icone = R.drawable.trousseau_sauvegarder) {}
+                        Rangee("Sauvegarde", detail = "Pas encore activée", icone = R.drawable.trousseau_sauvegarder) {}
                     }
                 }
             }

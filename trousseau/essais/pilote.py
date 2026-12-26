@@ -63,10 +63,14 @@ REPERES = {
     "licences": "id=licences",
     "lire_licence": "dit=lire la licence",
     "sauvegarde": "id=sauvegarde",
-    "sauvegarder": "id=sauvegarder",
-    "restaurer": "id=restaurer | dit=restaurer une sauvegarde",
-    "champ_phrase": "id=phrase",
+    "activer_sauvegarde": "id=activer",
+    "champ_question": "id=question",
+    "champ_reponse": "id=reponse",
+    "champ_mot_de_passe": "id=mot_de_passe",
     "continuer": "id=continuer",
+    "endroit": "id=endroit",
+    "restaurer": "id=restaurer | dit=restaurer une sauvegarde",
+    "reprendre": "id=confirmer | dit=continuer",  # après une restauration : tenir à jour ce même fichier
     # Clavier : la touche du coffre, puis les pastilles qui remplacent les mots tant que le panneau est ouvert
     "coffre": "id=touche_coffre | dit=(ouvrir )?(le |mon )?(coffre|trousseau)",
     "panneau_motdepasse": "dit=mots de passe(, sélectionné)?",
@@ -93,18 +97,26 @@ FICHES = {
 QUATRE = tuple(FICHES)  # celles que la plupart des scénarios se partagent
 CONTACTS = tuple(f"contact{i}" for i in range(1, 6))  # avec elles, assez de fiches pour que l'appli propose de chercher
 FICHES["passagere"] = {"nom": "Atelier Fictif", "identifiant": "lea.essai", "motdepasse": "Muguet-18vbN;"}
+FICHES["lointaine"] = {"nom": "Voyage Fictif", "adresse": "voyage@example.org"}
 FICHES |= {c: {"nom": f"Contact {c[-1]}", "adresse": f"{c}@example.org"} for c in CONTACTS}
 GENRE = {cle: "carte" if "numero" in f else "motdepasse" if "motdepasse" in f else "email" for cle, f in FICHES.items()}
-PHRASE = "trois lapins violets 1963"  # celle de la sauvegarde
+FICHIER = "Sauvegarde Trousseau.html"
+QUESTION = "Quel était le surnom de ma grand-mère ?"
+# La réponse et le mot de passe comme un téléphone peut les écrire (« œ », apostrophe courbe, « é » en deux morceaux, « fi » d'un seul
+# tenant, chiffre large, espace insécable), puis comme une personne les retape sur un ordinateur, d'après son papier. « € » : les deux
+# doivent aussi en faire les mêmes octets.
+REPONSE = ("Mamie C\u0153ur d\u2019E\u0301te\u0301 n\u00b0 \uff12", "mamie coeur d'ete n 2")
+MOT_DE_PASSE = ("quatre\u00a0mots jamais re\u0301unis en\ufb01n 5\u202f\u20ac", "Quatre mots JAMAIS reunis en fin 5 \u20ac")
 MODIFIE = "Jonquille-63rtK"  # le nouveau mot de passe de la fiche passagère
 GROUPES = "4242 4242 4242 4242"  # le numéro de la carte, comme il se lit
 SECRETS = [FICHES[c]["motdepasse"] for c in ("motdepasse", "autre", "passagere")] + [
-    FICHES["carte"]["numero"], GROUPES, PHRASE, MODIFIE]
+    FICHES["carte"]["numero"], GROUPES, *REPONSE, *MOT_DE_PASSE, MODIFIE]
 VISIBLES = ["Boutique Fictive", "jeanne.essai", "Jardin Fictif", "paul.essai", "Carte Fictive", "Courrier Fictif",
             "jeanne.essai@example.org"]
 CORRECTEUR_PRET = "dictionnaire chargé en"  # ce que notre moteur écrit dans le journal une fois prêt
 CODE = "2580"  # le code du téléphone simulé
 MINUTE = int(os.environ.get("MINUTE", "60"))  # durée pendant laquelle les autres parties d'une fiche restent offertes
+CALCUL = 75  # deux millions de tours pour chaque essai d'un mot de passe de sauvegarde : c'est fait exprès
 
 # ═══ 2. CE QUE LE PILOTE CONNAÎT D'ANDROID (français et anglais) ═════════════════════════════════════════════════════
 
@@ -127,7 +139,8 @@ SYSTEME = {
     # Choix d'un fichier (com.android.documentsui)
     "enregistrer_ici": "id=button1",
     "tiroir": "dit=(afficher les répertoires racines|show roots)",
-    "telechargements": "dit=(téléchargements|downloads)",
+    "drive": "dit=drive",  # celui de rechange, cible/…/Drive.java
+    "mon_drive": "dit=mon drive",
 }
 TOUCHES = {" ": r"(?s).*\b(espace|space)\b.*", "maj": r"maj|shift", "symboles": r"symboles|symbols",
            "lettres": r"lettres|letters", "retour": r"supprimer|delete",
@@ -532,28 +545,47 @@ def protege():
     return any(re.search(r"\bfl=[^\n]*\bSECURE\b", v) for v in vues if re.match(rf"[^\n]*{re.escape(PAQUET)}/", v))
 
 
-# ─── Fichiers : l'écran d'Android où l'on choisit un endroit ou un fichier ────────────────────────────────────────────
+# ─── Le Google Drive de rechange, dans l'appli cible (voir cible/…/Drive.java) ────────────────────────────────────────────
 
-def sauvegardes():
-    return shell("find /sdcard/ -name 'trousseau-*.json' 2>/dev/null").splitlines()
-
-
-def enregistrer_le_fichier():
-    """Accepte le nom et l'endroit proposés (Téléchargements, la première fois). Rend le chemin du nouveau fichier."""
-    avant = sauvegardes()
-    toucher(SYSTEME["enregistrer_ici"], "fichiers", 20, "« Enregistrer » dans le choix de l'endroit", Panne)
-    return attendre(lambda: [x for x in sauvegardes() if x not in avant], "le fichier de la sauvegarde", 20)[0]
+def drive(commande):
+    return shell(f"run-as {CIBLE} sh -c {shlex.quote('cd files/drive && ' + commande)}").strip()
 
 
-def choisir_le_fichier(nom):
-    """Parmi les fichiers récents, qu'Android montre d'abord, sinon dans Téléchargements."""
-    attendre(lambda: any(noeuds("fichiers")), "choix du fichier", 20)
-    fichier = f"dit={re.escape(nom)}"
-    if not attendre(lambda: trouver(fichier, "fichiers"), "", 6, sinon=None):
+def versions():
+    """« fichier/version » de tout ce que Drive garde, la plus ancienne d'abord. La version 0 est le fichier vide, tout juste créé."""
+    return sorted(drive("ls -d [0-9]*/[0-9]* 2>/dev/null").split(), key=lambda v: [int(n) for n in v.split("/")])
+
+
+def page_de_drive():
+    """La dernière version de la sauvegarde. Elle ne dit rien à qui n'a pas la réponse et le mot de passe."""
+    octets = adb("exec-out", f"run-as {CIBLE} cat files/drive/{versions()[-1]}", brut=True)
+    contenu = octets.decode("utf-8", "replace")
+    verifier(re.search(r'"format"\s*:\s*"trousseau-page"', contenu), "Drive a reçu une sauvegarde de Trousseau", contenu[:200])
+    en_clair = [v for v in VISIBLES + SECRETS if v in contenu]
+    verifier(not en_clair, "ni nom, ni adresse, ni secret ne s'y lit", str(en_clair))
+    return octets
+
+
+def garder_pour_un_navigateur(octets, *cles):
+    """La page, et ce qu'un vrai navigateur doit y lire sur un ordinateur (trousseau/page/essayer.mjs)."""
+    noms = {"identifiant": "Identifiant", "motdepasse": "Mot de passe", "numero": "Numéro", "expiration": "Expiration", "cvc": "Code au dos",
+            "titulaire": "Titulaire", "adresse": "Adresse e-mail"}
+    fiches = {FICHES[c]["nom"]: {noms[p]: GROUPES if p == "numero" else v for p, v in FICHES[c].items() if p != "nom"} for c in cles}
+    dossier = SORTIE / "drive"
+    dossier.mkdir(exist_ok=True)
+    page = dossier / f"sauvegarde-{len(list(dossier.glob('*.html'))) + 1}.html"
+    page.write_bytes(octets)
+    attendu = {"question": QUESTION, "reponse": REPONSE[1], "motDePasse": MOT_DE_PASSE[1], "fiches": fiches}
+    Path(f"{page}.json").write_text(json.dumps(attendu, ensure_ascii=False, indent=1), "utf-8")
+
+
+def entrer_dans_mon_drive():
+    attendre(lambda: any(noeuds("fichiers")), "la fenêtre de fichiers d'Android", 20)
+    deja = attendre(lambda: trouver(SYSTEME["mon_drive"], "fichiers"), "", 8, sinon=None)
+    if not verifier(deja, "la fenêtre de fichiers s'ouvre dans Drive", lisible("fichiers")[:200]):
         toucher(SYSTEME["tiroir"], "fichiers", quoi="menu des emplacements", sinon=Panne)
-        toucher(SYSTEME["telechargements"], "fichiers", quoi="Téléchargements", sinon=Panne)
-    photo("choix-du-fichier")
-    toucher(fichier, "fichiers", quoi=nom, sinon=Panne)
+        toucher(SYSTEME["drive"], "fichiers", quoi="Drive", sinon=Panne)
+    toucher(SYSTEME["mon_drive"], "fichiers", quoi="Mon Drive", sinon=Panne)
 
 
 # ─── Empreinte ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -576,8 +608,8 @@ def invite(fs=None):
     return trouver(SYSTEME["invite"], "systeme", fs)
 
 
-def donner_empreinte(quoi):
-    attendre(invite, f"demande d'empreinte ({quoi})", 15)
+def donner_empreinte(quoi, delai=15):
+    attendre(invite, f"demande d'empreinte ({quoi})", delai)
     for _ in range(4):
         attendre(attend_un_doigt, "lecteur prêt", 10, sinon=Panne)
         time.sleep(0.3)
@@ -826,14 +858,22 @@ def reinstaller(apk):
     en_francais()
     choisir_clavier()
     PRESENTES.clear()
+    sauvegarde_active.faite = False
 
 
 def ouvrir_appli():
     ecran = shell(f"cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {PAQUET}").strip().splitlines()[-1]
     if "/" not in ecran:
         raise Echec("l'appli n'a pas d'icône dans la liste des applications")
-    lancer(ecran)
-    attendre(lambda: any(noeuds("appli")), "écran de l'appli", 25)
+    for _ in range(3):
+        lancer(ecran)
+        attendre(lambda: any(noeuds("appli")), "écran de l'appli", 25)
+        # Vu une fois sur Android 17 : l'image de lancement reste par-dessus l'appli, invisible, et avale tous les touchers.
+        if attendre(lambda: f"Splash Screen {PAQUET}" not in shell("dumpsys window windows"), "", 6, 0.5, None):
+            return
+        noter("l'image de lancement d'Android restait par-dessus l'appli : appli rouverte")
+        accueil()
+    raise Panne("l'image de lancement d'Android reste par-dessus l'appli")
 
 
 # ═══ 5. LES SCÉNARIOS ═════════════════════════════════════════════════════════════════════════════════════════════════
@@ -1008,7 +1048,10 @@ def remplir(repere, texte, a_effacer=0):
     time.sleep(0.4 * LENTEUR)
     if a_effacer:  # des deux côtés du curseur : l'aller au bout peut se perdre juste après un toucher
         shell("input keyevent 123" + " 67" * a_effacer + " 112" * a_effacer)
-    shell("input text " + shlex.quote(texte.replace(" ", "%s")))
+    if texte.isascii():
+        shell("input text " + shlex.quote(texte.replace(" ", "%s")))
+    else:  # « input text » ne sait pas les accents : on colle
+        shell(f"am broadcast -n {CIBLE}/.Copier --es texte {shlex.quote(texte)}; input keyevent 279")
 
 
 PRESENTES = set()
@@ -1537,51 +1580,129 @@ def discretion():
     verifier(attendre(lambda: not presse(), "", 10, sinon=None), "une minute plus tard, le presse-papiers est vide")
 
 
-@scenario
-def sauvegarde():
-    """Une sauvegarde illisible sans sa phrase ; sur un téléphone neuf, elle rend toutes les fiches."""
-    fiches_pretes(*QUATRE)
+def ecran_de_la_sauvegarde():
     ouvrir_appli()
     toucher(REPERES["reglages"], "appli")
-    attendre(lambda: any(noeuds("appli")) and not trouver(REPERES["reglages"], "appli"), "l'écran des réglages", 10)
-    for etape in ("sauvegarde", "sauvegarder"):
-        toucher(REPERES[etape], "appli")
-    remplir(REPERES["champ_phrase"], PHRASE)
-    verifier(attendre(protege, "", 3, sinon=None), "l'écran de la phrase est interdit de capture")
-    toucher_en_bas(REPERES["continuer"], "Continuer")
-    donner_empreinte("sauvegarder")
-    chemin = enregistrer_le_fichier()
-    attendre(lambda: "Sauvegarde enregistrée." in lisible("appli"), "« Sauvegarde enregistrée. »", 40)
-    photo("sauvegarde-enregistree")
-    toucher(REPERES["ok"], "appli")
-    contenu = shell(f"cat {shlex.quote(chemin)}")
-    verifier(re.search(r'"format"\s*:\s*"trousseau"', contenu), f"{chemin} est une sauvegarde de Trousseau", contenu[:200])
-    en_clair = [v for v in VISIBLES + SECRETS if v in contenu]
-    verifier(not en_clair, "ni nom, ni adresse, ni secret ne s'y lit", str(en_clair))
-    fichiers_muets()
+    toucher(REPERES["sauvegarde"], "appli")
+    attendre(lambda: trouver(REPERES["restaurer"], "appli"), "l'écran « Sauvegarde »", 10)
 
-    revenues = set(PRESENTES)
+
+def dit_a_l_ecran(texte, delai=40):
+    attendre(lambda: texte in lisible("appli"), f"« {texte} »", delai)
+
+
+def sauvegarde_active():
+    """Active la sauvegarde si elle ne l'est pas encore, pour que chaque scénario puisse aussi être lancé seul."""
+    if sauvegarde_active.faite:
+        return
+    fiches_pretes(*QUATRE)
+    ecran_de_la_sauvegarde()
+    toucher(REPERES["activer_sauvegarde"], "appli")
+    for champ, texte in (("question", QUESTION), ("reponse", REPONSE[0]), ("mot_de_passe", MOT_DE_PASSE[0])):
+        remplir(REPERES["champ_" + champ], texte)
+    verifier(attendre(protege, "", 3, sinon=None), "l'écran du mot de passe est interdit de capture")
+    photo("sauvegarde-question")
+    toucher_en_bas(REPERES["continuer"], "Continuer")
+    donner_empreinte("préparer la sauvegarde")
+    debut = time.monotonic()
+    attendre(lambda: trouver(REPERES["endroit"], "appli"), "l'écran où choisir l'endroit", CALCUL)
+    noter(f"le mot de passe de la sauvegarde se calcule en {time.monotonic() - debut:.0f} s environ")
+    toucher(REPERES["endroit"], "appli")
+    entrer_dans_mon_drive()
+    photo("sauvegarde-endroit")
+    toucher(SYSTEME["enregistrer_ici"], "fichiers", 20, "« Enregistrer » dans la fenêtre de fichiers", Panne)
+    dit_a_l_ecran("Sauvegarde activée.")
+    photo("sauvegarde-activee")
+    toucher(REPERES["ok"], "appli")
+    dit_a_l_ecran("À jour", 10)
+    sauvegarde_active.faite = True
+
+
+sauvegarde_active.faite = False
+
+
+@scenario
+def sauvegarde():
+    """Une copie chiffrée dans Drive, que Trousseau refait tout seul quand le coffre change."""
+    sauvegarde_active()
+    page_de_drive()
+    fichiers_muets()
+    avant = versions()
+    ouvrir_appli()
+    ajouter_fiche("passagere")
+    PRESENTES.add("passagere")
+    accueil()
+    debut = time.monotonic()
+    ok = attendre(lambda: len(versions()) > len(avant), "", 90, 1, None)
+    verifier(ok, "une fiche de plus : la sauvegarde suit, sans rien toucher")
+    noter(f"… {time.monotonic() - debut:.0f} s plus tard")
+    garder_pour_un_navigateur(page_de_drive(), *PRESENTES)
+    ecran_de_la_sauvegarde()
+    verifier(attendre(lambda: "À jour" in lisible("appli"), "", 10, sinon=None), "l'écran dit « À jour »", lisible("appli")[:300])
+    photo("sauvegarde-a-jour")
+
+
+@scenario
+def sans_reseau():
+    """Drive ne répond plus : l'écran le dit, la dernière copie reste, et la suite arrive toute seule quand Drive revient."""
+    sauvegarde_active()
+    avant = versions()
+    drive("touch panne")
+    try:
+        ouvrir_appli()
+        ajouter_fiche("lointaine")
+        PRESENTES.add("lointaine")
+        ecran_de_la_sauvegarde()
+        verifier(attendre(lambda: "Mise à jour en attente" in lisible("appli"), "", 10, sinon=None), "l'écran dit « Mise à jour en attente »")
+        ok = attendre(lambda: "Le fichier ne répond pas" in lisible("appli"), "", 90, 1, None)
+        verifier(ok, "puis que le fichier ne répond pas", lisible("appli")[:300])
+        photo("sauvegarde-sans-reseau")
+        verifier(versions() == avant, "la dernière copie est toujours là, entière")
+    finally:
+        drive("rm panne")
+    accueil()
+    debut = time.monotonic()
+    ok = attendre(lambda: len(versions()) > len(avant), "", 180, 2, None)  # Android attend une minute avant de laisser réessayer
+    verifier(ok, "Drive revient : la mise à jour arrive, sans rien toucher")
+    noter(f"… {time.monotonic() - debut:.0f} s plus tard")
+
+
+@scenario
+def telephone_perdu():
+    """Sur un téléphone neuf, la sauvegarde rend toutes les fiches avec la réponse et le mot de passe, jamais sans ; puis elle continue."""
+    sauvegarde_active()
+    revenues, avant = set(PRESENTES), versions()
     reinstaller(ARGS.appli)
     ouvrir_appli()
     toucher(REPERES["restaurer"], "appli", quoi="« Restaurer une sauvegarde », coffre vide")
     attendre(lambda: trouver("dit=sauvegarde", "appli"), "l'écran « Sauvegarde »", 10)
     toucher(REPERES["restaurer"], "appli")
-    choisir_le_fichier(Path(chemin).name)
-    mauvaise = "quatre renards bleus"
-    remplir(REPERES["champ_phrase"], mauvaise)
+    entrer_dans_mon_drive()
+    photo("restaurer-choix-du-fichier")
+    toucher(f"dit={re.escape(FICHIER)}", "fichiers", quoi=FICHIER, sinon=Panne)
+    dit_a_l_ecran(QUESTION, 20)
+    autre = "un autre mot de passe"
+    remplir(REPERES["champ_reponse"], REPONSE[1])
+    remplir(REPERES["champ_mot_de_passe"], autre)
     toucher_en_bas(REPERES["continuer"], "Continuer")
-    verifier(attendre(lambda: "Cette phrase n'ouvre pas ce fichier." in lisible("appli"), "", 20, sinon=None), "une autre phrase n'ouvre rien")
-    photo("mauvaise-phrase")
-    remplir(REPERES["champ_phrase"], PHRASE, len(mauvaise))
+    refus = lambda: "La réponse ou le mot de passe n'est pas le bon." in lisible("appli")
+    verifier(attendre(refus, "", CALCUL, sinon=None), "un autre mot de passe n'ouvre rien", lisible("appli")[:300])
+    photo("restaurer-refus")
+    remplir(REPERES["champ_mot_de_passe"], MOT_DE_PASSE[1], len(autre))
     toucher_en_bas(REPERES["continuer"], "Continuer")
-    donner_empreinte("restaurer")
-    attendre(lambda: "Sauvegarde restaurée." in lisible("appli"), "« Sauvegarde restaurée. »", 40)
+    donner_empreinte("restaurer", CALCUL)
+    dit_a_l_ecran("Sauvegarde restaurée.", CALCUL)
     photo("sauvegarde-restauree")
     m = re.search(r"(\d+) fiches ajoutées", lisible("appli"))
-    verifier(m and int(m[1]) >= len(revenues), f"les {len(revenues)} fiches sont annoncées", lisible("appli")[:200])
+    verifier(m and int(m[1]) == len(revenues), f"les {len(revenues)} fiches sont annoncées", lisible("appli")[:200])
+    toucher(REPERES["reprendre"], "appli", quoi="« Continuer » : tenir à jour ce même fichier")
+    dit_a_l_ecran("Sauvegarde activée.")
     toucher(REPERES["ok"], "appli")
-    attendre(lambda: trouver(REPERES["pastille_motdepasse"], "appli"), "la liste, après la restauration", 10)
+    verifier({v.split("/")[0] for v in versions()} == {v.split("/")[0] for v in avant} and len(versions()) > len(avant),
+             "elle continue dans le même fichier", f"{avant} puis {versions()}")
     PRESENTES.update(revenues)
+    garder_pour_un_navigateur(page_de_drive(), *PRESENTES)
+    ouvrir_appli()
     for cle in QUATRE:
         verifier(dans_la_liste(cle), f"« {FICHES[cle]['nom']} » est revenu")
     for cle, champ, attendue in (("motdepasse", "motdepasse", FICHES["motdepasse"]["motdepasse"]), ("carte", "carte", GROUPES)):

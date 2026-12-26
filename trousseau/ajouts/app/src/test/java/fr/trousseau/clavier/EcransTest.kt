@@ -77,7 +77,7 @@ class EcransTest {
         assertTrue(appli.voit("marie.exemple")); assertTrue(appli.voit("Ajouter un mot de passe")); assertFalse(appli.la("rechercher"))
         appli.toucher("pastille_CARTE"); assertEquals(listOf("Carte bleue"), appli.liste()); assertTrue(appli.voit("•••• 4242")); assertTrue(appli.voit("Ajouter une carte"))
         appli.toucher("pastille_EMAIL"); assertEquals(listOf("Perso"), appli.liste()); assertTrue(appli.voit("marie@exemple.fr")); assertTrue(appli.voit("Ajouter un e-mail"))
-        assertTrue(appli.voit("Sauvegarde")); assertTrue(appli.voit("Jamais faite"))
+        assertTrue(appli.voit("Sauvegarde")); assertTrue(appli.voit("Pas encore activée"))
         appli.toucher("sauvegarde"); appli.retour(); appli.toucher("Réglages"); assertTrue(appli.voit("Réglages")); appli.retour()
         assertEquals(listOf("Perso"), appli.liste(), "la catégorie choisie reste choisie")
         assertFalse(appli.protege)

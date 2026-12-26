@@ -8,6 +8,7 @@ import fr.trousseau.clavier.AccueilActivity
 import fr.trousseau.clavier.Appli
 import fr.trousseau.clavier.EcranAccueil
 import fr.trousseau.clavier.EtatClavier
+import fr.trousseau.clavier.FauxRangement
 import fr.trousseau.clavier.Gardien
 import fr.trousseau.clavier.Ligne
 import fr.trousseau.clavier.Memo
@@ -21,6 +22,7 @@ import fr.trousseau.coffre.Coffre
 import fr.trousseau.coffre.Contenu
 import fr.trousseau.coffre.FauxMagasin
 import fr.trousseau.coffre.Partie
+import fr.trousseau.coffre.UnePage
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
 import org.junit.Before
 import org.junit.Test
@@ -116,6 +118,16 @@ class EcransRendu : Rendu() {
         photo()
         toucher("Banque des Exemples"); photo("formulaire")
         toucher("Retour"); toucher("Cartes"); toucher("Carte bleue"); photo("carte")
+    }
+
+    @Test fun sauvegardeArretee() = capture("accueil-sauvegarde-arretee") {
+        FauxRangement.installer(File(app.cacheDir, "rangement"))
+        appli(neuf, aideVue = false) {
+            val preparee = it.preparerSauvegarde(Appli.cle(it), UnePage.QUESTION, UnePage.REPONSE, UnePage.MOT_DE_PASSE)
+            it.sauvegarde.ranger(FauxRangement.fichier("s.html"), preparee, false)
+            FauxRangement.fichier("s.html", UnePage.faire(listOf(perso))) // un autre téléphone est passé par là
+            it.enregistrer(null, null, email("Ajouté depuis", "marie@exemple.fr")); it.sauvegarde.mettreAJour()
+        }
     }
 
     @Test fun troisCents() = capture("accueil-300", listOf(Mode.JOUR)) {

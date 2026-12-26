@@ -207,7 +207,7 @@ class CleTest : BancCoffre() {
             for (fausse in listOf(effacee, ancienne)) {
                 assertThrows(GeneralSecurityException::class.java) { coffre.enregistrer(fausse, null, carte) }
                 assertThrows(GeneralSecurityException::class.java) { coffre.importer(fausse, listOf(carte)) }
-                assertThrows(GeneralSecurityException::class.java) { coffre.toutOuvrir(fausse) }
+                assertThrows(GeneralSecurityException::class.java) { coffre.preparerSauvegarde(fausse, "Quel chat ?", "Moustache", "quatre mots jamais réunis") }
             }
             assertEquals(avant, coffre.fiches.size)
             coffre.enregistrer(cle, null, banque)
