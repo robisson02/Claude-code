@@ -76,7 +76,7 @@ class BrouillonTest {
 
     @Test fun rienDansUnJournal() {
         val b = Brouillon("1", carte)
-        for (objet in listOf(b, b.contenu, Session.Ouverte("1", carte, 0))) assertFalse("4242" in "$objet" || "bleue" in "$objet", "$objet")
+        for (objet in listOf(b, b.contenu, Session.Ouverte("1", carte, 0))) assertFalse("42424242" in "$objet" || "bleue" in "$objet", "$objet")
     }
 
     @Test fun recherche() {

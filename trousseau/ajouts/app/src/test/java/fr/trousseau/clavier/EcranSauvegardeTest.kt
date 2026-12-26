@@ -309,7 +309,8 @@ class EcranSauvegardeTest {
 
     private fun rienDeSecret(etat: String) {
         assertTrue("LAUNCHED_KEYS" in etat, "l'essai regarde bien tout l'état enregistré : $etat")
-        for (secret in listOf(PHRASE, "Tulipe", "4242", "Banque", "marie")) assertFalse(secret in etat, "$secret : $etat")
+        for (secret in listOf(PHRASE, "Tulipe", "42424242", "Banque", "marie")) assertFalse(secret in etat, "$secret : $etat")
+        assertFalse(Regex("""(?<![\w-])4242(?![\w-])""") in etat, "4242, et pas dans un numéro tiré au sort par Android : $etat")
     }
 
     @Test fun `la phrase n'attend pas plus de dix minutes hors de l'appli`() {
