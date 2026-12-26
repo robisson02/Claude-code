@@ -48,7 +48,7 @@ class Saisie(val correcteur: Correcteur) {
 
     /**
      * Notre lexique n'a ni majuscules ni « œ » : quand le clavier propose le même mot, il sait mieux l'écrire (« Paris »,
-     * « MDR », « écœurant »), sauf s'il le connaît aussi comme nous (« pierre », « rose »).
+     * « SNCF », « écœurant »), sauf s'il le connaît aussi comme nous (« pierre », « rose »).
      */
     private fun commeLeClavier(mot: String, modele: Casse, parForme: Map<String, List<String>>): String {
         val memes = parForme[forme(mot)].orEmpty().map { appliquerCasse(it, modele) }
@@ -66,8 +66,8 @@ class Saisie(val correcteur: Correcteur) {
         val attendu = lettres(tape)
         val separations = tape.count { !it.isLetter() }
         val rang = propositions.indexOfFirst { p -> p.count { !it.isLetter() } > separations && lettres(p) == attendu }
-        // « bonjours » n'est pas « bon jours ».
-        return if (valide) rang == 0 && !correcteur.profil.estAppris(mot.forme) && !correcteur.lexique.estPlurielRegulier(mot.forme)
+        // « bonjours » n'est pas « bon jours », ni « oula » « ou la ».
+        return if (valide) rang == 0 && !correcteur.profil.estAppris(mot.forme) && with(correcteur.lexique) { !estPlurielRegulier(mot.forme) && !estAbreviation(mot.forme) }
         else rang >= 0
     }
 

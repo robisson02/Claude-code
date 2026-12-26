@@ -90,8 +90,11 @@ class SitesEtEmailsTest {
         clavier.verifier(FRANCAIS)
     }
 
-    @Test fun `un mot ajouté au lexique n'est pas corrigé`() = partout(listOf(true)) { clavier ->
-        clavier.verifier(listOf("mon iban " to "mon iban "))
+    @Test fun `un mot ou une abréviation ajoutés au lexique ne sont pas corrigés`() = partout(listOf(true)) { clavier ->
+        clavier.verifier(listOf(
+            "mon iban " to "mon iban ", "ok " to "ok ", "mdr " to "mdr ", "oula " to "oula ", "la maif " to "la maif ",
+            "la tva " to "la TVA ", // un sigle : le dictionnaire du clavier lui met ses majuscules
+        ))
     }
 
     @Test fun `la grammaire du moteur continue autour des sites, sans y toucher`() = partout(listOf(true)) { clavier ->
@@ -297,7 +300,7 @@ class SitesEtEmailsTest {
             "jesuis " to "jesuis ", "jevais " to "jevais ", "onva " to "onva ", "jsuis " to "jsuis ", "cc " to "cc ",
             // Majuscules et « œ », que le clavier connaît et pas notre moteur
             "paris " to "Paris ", "noel. " to "Noël. ", "noël " to "Noël ", "j'habite en france " to "j'habite en France ",
-            "lyon " to "Lyon ", "l'allemagne " to "l'Allemagne ", "ok " to "OK ", "mdr " to "MDR ", "la sncf " to "la SNCF ",
+            "lyon " to "Lyon ", "l'allemagne " to "l'Allemagne ", "la sncf " to "la SNCF ",
             "ecoeurant " to "écœurant ", "mes voeux " to "mes vœux ", "la pierre " to "la pierre ", "une rose " to "une rose ",
             // Abréviations, nombres, heures, majuscules, traits d'union, points de suspension
             "M. Dupont " to "M. Dupont ", "etc. " to "etc. ", "p. ex. " to "p. ex. ", "J.-C. " to "J.-C. ", "s.n.c.f. " to "s.n.c.f. ",
