@@ -99,4 +99,5 @@ if ! demarrer; then
   rm -f "$ANDROID_AVD_HOME/$NOM.avd/"*.lock
   demarrer -wipe-data || { tail -40 "$SORTIE/emulateur.log"; panne "le téléphone simulé ne démarre pas"; }
 fi
+# shellcheck disable=SC2016 # c'est le téléphone qui développe ces $(…)
 dire "$(adb -s $SERIE shell 'echo "Android $(getprop ro.build.version.release), API $(getprop ro.build.version.sdk), $(getprop ro.build.flavor), $(getprop ro.product.cpu.abilist)"' | tr -d '\r')"

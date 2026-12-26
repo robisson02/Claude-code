@@ -27,36 +27,37 @@ public class Natif extends Base {
     protected View contenu() {
         liste = new LinearLayout(this);
         liste.setOrientation(LinearLayout.VERTICAL);
-        champ("message", R.id.message, TYPE_CLASS_TEXT | TYPE_TEXT_FLAG_CAP_SENTENCES | TYPE_TEXT_FLAG_AUTO_CORRECT
+        champ("message", "Message", R.id.message, TYPE_CLASS_TEXT | TYPE_TEXT_FLAG_CAP_SENTENCES | TYPE_TEXT_FLAG_AUTO_CORRECT
                 | TYPE_TEXT_FLAG_MULTI_LINE);
-        champ("texte", R.id.texte, TYPE_CLASS_TEXT);
+        champ("texte", "Texte", R.id.texte, TYPE_CLASS_TEXT);
         // Comme la barre d'adresse d'un navigateur : la touche Entrée devient « Accès », et la page part avec ce qui est écrit.
-        EditText site = champ("site", R.id.site, TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_URI);
+        EditText site = champ("site", "Site", R.id.site, TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_URI);
         site.setImeOptions(EditorInfo.IME_ACTION_GO);
         site.setOnEditorActionListener((v, action, touche) -> action == EditorInfo.IME_ACTION_GO);
-        champ("email", R.id.email, TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        champ("identifiant", R.id.identifiant, TYPE_CLASS_TEXT | TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        champ("motdepasse", R.id.motdepasse, TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_PASSWORD);
+        champ("email", "E-mail", R.id.email, TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        champ("identifiant", "Identifiant", R.id.identifiant, TYPE_CLASS_TEXT | TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        champ("motdepasse", "Mot de passe", R.id.motdepasse, TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_PASSWORD);
         // Le numéro se regroupe par 4, comme sur la plupart des pages de paiement.
-        champ("carte", R.id.carte, TYPE_CLASS_NUMBER).addTextChangedListener(new Format(4, " ", 16));
+        champ("carte", "Numéro de carte", R.id.carte, TYPE_CLASS_NUMBER).addTextChangedListener(new Format(4, " ", 16));
         // MM/AA : la version soignée (ne garde que les chiffres)…
-        champ("expiration", R.id.expiration, TYPE_CLASS_NUMBER).addTextChangedListener(new Format(2, "/", 4));
+        champ("expiration", "Expiration", R.id.expiration, TYPE_CLASS_NUMBER).addTextChangedListener(new Format(2, "/", 4));
         // … et la version naïve très répandue (ajoute « / » quand il y a deux chiffres, coupe à 5 caractères).
-        EditText naif = champ("expiration_naif", R.id.expiration_naif, TYPE_CLASS_NUMBER);
+        EditText naif = champ("expiration_naif", "MM/AA", R.id.expiration_naif, TYPE_CLASS_NUMBER);
         naif.setFilters(new InputFilter[] {new InputFilter.LengthFilter(5)});
         naif.addTextChangedListener(new Apres(t -> { if (t.length() == 2) t.append("/"); }));
-        EditText cvc = champ("cvc", R.id.cvc, TYPE_CLASS_NUMBER | TYPE_NUMBER_VARIATION_PASSWORD);
+        EditText cvc = champ("cvc", "CVC", R.id.cvc, TYPE_CLASS_NUMBER | TYPE_NUMBER_VARIATION_PASSWORD);
         cvc.setFilters(new InputFilter[] {new InputFilter.LengthFilter(4)});
-        champ("nom", R.id.nom, TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_PERSON_NAME | TYPE_TEXT_FLAG_CAP_WORDS);
+        champ("nom", "Titulaire", R.id.nom, TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_PERSON_NAME | TYPE_TEXT_FLAG_CAP_WORDS);
         ScrollView defilant = new ScrollView(this);
         defilant.addView(liste);
         return defilant;
     }
 
-    private EditText champ(String nom, int id, int type) {
+    /** [indice] : le texte grisé, comme dans une vraie appli. Notre clavier s'en sert pour reconnaître le champ. */
+    private EditText champ(String nom, String indice, int id, int type) {
         EditText e = new EditText(this);
         e.setId(id);
-        e.setHint(nom);
+        e.setHint(indice);
         // Champs serrés : les onze tiennent au-dessus du clavier, le pilote n'a presque jamais à faire défiler.
         e.setTextSize(13);
         int marge = Math.round(5 * getResources().getDisplayMetrics().density);

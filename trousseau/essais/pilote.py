@@ -2,7 +2,7 @@
 """Essais de Trousseau sur un téléphone Android simulé : installe l'appli, pose un code et une empreinte, puis joue les
 scénarios comme le ferait un doigt. Seulement Python (3.10 ou plus récent) et adb.
 
-    pilote.py --appli Trousseau.apk --cible Cible.apk --sortie resultats [--ancienne ancien.apk] [--seulement a,b]
+    pilote.py --appli Trousseau.apk --cible Cible.apk --sortie resultats [--ancienne publiee.apk] [--seulement a,b]
 
 Code de sortie : 0 tout est bon ; 1 au moins un scénario raté ; 2 le téléphone simulé n'est pas prêt (l'appli n'est pas
 en cause). Tout est dans le dossier de sortie : bilan.md, resultats.json, captures, fenêtres décrites, journaux.
@@ -32,28 +32,54 @@ REPERES = {
     "activer": "dit=ouvrir la liste des claviers",
     "choisir": "dit=choisir trousseau",
     "nom_du_clavier": "dit=trousseau",  # dans les listes d'Android
-    # Clavier : la bande et le panneau du coffre
+    # Appli : la liste. Coffre vide, trois lignes « Ajouter… » ; sinon des pastilles, et en bas un bouton qui les suit.
+    "pastille_motdepasse": "id=pastille_MOT_DE_PASSE",
+    "pastille_carte": "id=pastille_CARTE",
+    "pastille_email": "id=pastille_EMAIL",
+    "ajouter_motdepasse": "id=ajouter_mot_de_passe | dit=ajouter un mot de passe",
+    "ajouter_carte": "id=ajouter_carte | dit=ajouter une carte",
+    "ajouter_email": "id=ajouter_email | dit=ajouter un e-mail",
+    "compris": "dit=compris",  # l'aide montrée une seule fois, après la première fiche
+    "champ_rechercher": "id=rechercher",
+    # Appli : une fiche ouverte, et les petites fenêtres
+    "copier": "id=copier_MOT_DE_PASSE",
+    "modifier": "id=modifier",
+    "supprimer": "id=supprimer",
+    "confirmer": "id=confirmer | dit=supprimer",
+    "ok": "dit=ok",
+    # Appli : les formulaires
+    "champ_nom": "id=nom",
+    "champ_identifiant": "id=identifiant",
+    "champ_motdepasse": "id=motdepasse",
+    "champ_numero": "id=numero",
+    "champ_expiration": "id=expiration",
+    "champ_cvc": "id=cvc",
+    "champ_titulaire": "id=titulaire",
+    "champ_adresse": "id=adresse",
+    "enregistrer": "id=enregistrer",
+    # Appli : les réglages et la sauvegarde
+    "reglages": "id=reglages",
+    "reglages_clavier": "id=reglages_clavier",
+    "licences": "id=licences",
+    "lire_licence": "dit=lire la licence",
+    "sauvegarde": "id=sauvegarde",
+    "sauvegarder": "id=sauvegarder",
+    "restaurer": "id=restaurer | dit=restaurer une sauvegarde",
+    "champ_phrase": "id=phrase",
+    "continuer": "id=continuer",
+    # Clavier : la touche du coffre, puis les pastilles qui remplacent les mots tant que le panneau est ouvert
     "coffre": "id=touche_coffre | dit=(ouvrir )?(le |mon )?(coffre|trousseau)",
-    "piece_identifiant": "dit=(écrire : )?identifiant.*",
-    "piece_motdepasse": "dit=(écrire : )?mot de passe.*",
+    "panneau_motdepasse": "dit=mots de passe(, sélectionné)?",
+    "panneau_carte": "dit=cartes(, sélectionnée?)?",
+    "panneau_email": "dit=e-mails(, sélectionné)?",
+    # Clavier : les boutons de la fiche ouverte. Celui de la date est le seul à montrer une valeur : « Expire 12/31 ».
+    "piece_identifiant": "dit=(écrire : )?identifiant",
+    "piece_motdepasse": "dit=(écrire : )?mot de passe",
     "piece_numero": "dit=(écrire : )?(num[ée]ro|n°).*",
     "piece_expiration": "dit=(écrire : )?(expiration|expire|date).*",
     "piece_cvc": "dit=(écrire : )?(cvc|cvv|cryptogramme|code de sécurité).*",
     "piece_titulaire": "dit=(écrire : )?(titulaire|nom sur la carte).*",
-    # Appli : la liste et les formulaires
-    "ajouter": "id=(bouton_)?ajouter | dit=(\\+|(ajouter|nouve(au|lle)).*)",
-    "genre_motdepasse": "dit=mots? de passe",
-    "genre_carte": "dit=cartes?( bancaires?)?",
-    "genre_email": "dit=(adresses? )?e-?mails?",
-    "champ_nom": "id=nom | dit=nom.*",
-    "champ_identifiant": "id=identifiant | dit=identifiant.*",
-    "champ_motdepasse": "id=motdepasse | dit=mot de passe.*",
-    "champ_numero": "id=numero | dit=num[ée]ro.*",
-    "champ_expiration": "id=expiration | dit=(expiration|expire|date).*",
-    "champ_cvc": "id=cvc | dit=(cvc|cvv|cryptogramme|code de sécurité).*",
-    "champ_titulaire": "id=titulaire | dit=titulaire.*",
-    "champ_adresse": "id=adresse | dit=(adresse|e-?mail).*",
-    "enregistrer": "id=enregistrer | dit=(enregistrer|valider|terminé).*",
+    "refermer_fiche": "dit=refermer la fiche.*",  # la croix, à leur droite
 }
 
 # Données inventées, reconnaissables dans un journal ou un fichier. Le numéro est celui, public, des cartes d'essai.
@@ -64,9 +90,16 @@ FICHES = {
               "titulaire": "JEANNE ESSAI"},
     "email": {"nom": "Courrier Fictif", "adresse": "jeanne.essai@example.org"},
 }
-GENRE = {"motdepasse": "motdepasse", "autre": "motdepasse", "carte": "carte", "email": "email"}
-SECRETS = [FICHES["motdepasse"]["motdepasse"], FICHES["autre"]["motdepasse"], FICHES["carte"]["numero"],
-           "4242 4242 4242 4242"]
+QUATRE = tuple(FICHES)  # celles que la plupart des scénarios se partagent
+CONTACTS = tuple(f"contact{i}" for i in range(1, 6))  # avec elles, assez de fiches pour que l'appli propose de chercher
+FICHES["passagere"] = {"nom": "Atelier Fictif", "identifiant": "lea.essai", "motdepasse": "Muguet-18vbN;"}
+FICHES |= {c: {"nom": f"Contact {c[-1]}", "adresse": f"{c}@example.org"} for c in CONTACTS}
+GENRE = {cle: "carte" if "numero" in f else "motdepasse" if "motdepasse" in f else "email" for cle, f in FICHES.items()}
+PHRASE = "trois lapins violets 1963"  # celle de la sauvegarde
+MODIFIE = "Jonquille-63rtK"  # le nouveau mot de passe de la fiche passagère
+GROUPES = "4242 4242 4242 4242"  # le numéro de la carte, comme il se lit
+SECRETS = [FICHES[c]["motdepasse"] for c in ("motdepasse", "autre", "passagere")] + [
+    FICHES["carte"]["numero"], GROUPES, PHRASE, MODIFIE]
 VISIBLES = ["Boutique Fictive", "jeanne.essai", "Jardin Fictif", "paul.essai", "Carte Fictive", "Courrier Fictif",
             "jeanne.essai@example.org"]
 CORRECTEUR_PRET = "dictionnaire chargé en"  # ce que notre moteur écrit dans le journal une fois prêt
@@ -91,6 +124,10 @@ SYSTEME = {
     "fini": "dit=(ok|terminé|done|terminer|finish)",
     "accepter": "id=button1 | dit=ok",  # avertissements d'Android avant d'autoriser un clavier
     "patienter": "id=aerr_wait | dit=(attendre|wait)",  # « … ne répond pas »
+    # Choix d'un fichier (com.android.documentsui)
+    "enregistrer_ici": "id=button1",
+    "tiroir": "dit=(afficher les répertoires racines|show roots)",
+    "telechargements": "dit=(téléchargements|downloads)",
 }
 TOUCHES = {" ": r"(?s).*\b(espace|space)\b.*", "maj": r"maj|shift", "symboles": r"symboles|symbols",
            "lettres": r"lettres|letters", "retour": r"supprimer|delete",
@@ -102,6 +139,7 @@ OU = {
     "appli": lambda f: f["paquet"] == PAQUET and f["type"] != 2,
     "cible": lambda f: f["paquet"] == CIBLE,
     "choix": lambda f: f["paquet"] == "android",  # la liste « Choisir le mode de saisie »
+    "fichiers": lambda f: f["paquet"].endswith(".documentsui"),
 }
 
 # ═══ 3. OUTILS ════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -190,6 +228,9 @@ def fenetres():
     fs = regarder() or (brancher_les_yeux() and regarder()) or fenetres_uiautomator()
     for f in fs:
         f.setdefault("paquet", "")
+        for n in f["noeuds"]:  # « Supprimer « X » ? » s'écrit avec des espaces insécables
+            for quoi in ("texte", "desc", "indice"):
+                n[quoi] = re.sub("[\u00a0\u202f]", " ", n[quoi] or "")
         replacer_touches(f)
     return fs
 
@@ -301,8 +342,9 @@ def taper_ici(x, y):
     shell(f"input tap {x} {y}")
 
 
-def toucher(repere, ou=None, delai=10, quoi=None):
-    n = attendre(lambda: trouver(repere, ou), f"voir « {quoi or repere} »", delai)
+def toucher(repere, ou=None, delai=10, quoi=None, sinon=Echec):
+    """Un bouton éteint compte pour absent : on attend qu'il s'allume."""
+    n = attendre(lambda: (n := trouver(repere, ou)) and n["actif"] and n, f"voir « {quoi or repere} »", delai, sinon=sinon)
     taper_ici(*centre(n))
     return n
 
@@ -324,6 +366,8 @@ def glisser_vers_le_haut(ou):
     g, h, d, b = attendre(lambda: next((f["cadre"] for f in fenetres() if OU[ou](f)), None), f"une fenêtre ({ou})", 10)
     if ou == "clavier":  # la fenêtre du clavier couvre parfois tout l'écran : on se règle sur ce qu'on y voit
         g, h, d, b = union_visible("clavier")
+    elif trouver("id=.+ | dit=.+", "clavier"):
+        b = min(b, union_visible("clavier")[1])
     x = (g + d) // 2
     shell(f"input swipe {x} {h + (b - h) * 3 // 4} {x} {h + (b - h) // 4} 400")
     time.sleep(0.5 * LENTEUR)
@@ -336,15 +380,38 @@ def union_visible(ou):
     return min(c[0] for c in cadres), min(c[1] for c in cadres), max(c[2] for c in cadres), max(c[3] for c in cadres)
 
 
+def en_defilant(repere, ou):
+    """L'élément cherché, en faisant défiler jusqu'au bout s'il le faut ; None s'il n'y est pas."""
+    avant = None
+    while not (n := trouver(repere, ou)):
+        vu = lisible(ou)
+        if vu == avant:
+            return None
+        avant = vu
+        glisser_vers_le_haut(ou)
+    return n
+
+
 def toucher_en_cherchant(repere, ou, quoi):
     """Comme toucher(), en faisant défiler si besoin."""
-    for _ in range(6):
-        n = attendre(lambda: trouver(repere, ou), quoi, delai=4, sinon=None)
+    n = attendre(lambda: trouver(repere, ou), quoi, delai=6, sinon=None) or en_defilant(repere, ou)
+    if not n:
+        raise Echec(f"introuvable, même en faisant défiler : {quoi}")
+    taper_ici(*centre(n))
+    return n
+
+
+def toucher_dans_la_bande(repere, quoi):
+    """Un bouton de la bande au-dessus des touches ; ceux qui dépassent à droite viennent en la faisant défiler."""
+    for _ in range(4):
+        n = attendre(lambda: trouver(repere, "clavier"), quoi, 4, sinon=None)
         if n:
             taper_ici(*centre(n))
-            return n
-        glisser_vers_le_haut(ou)
-    raise Echec(f"introuvable, même en faisant défiler : {quoi}")
+            return
+        y, large = centre(attendre(lambda: trouver(REPERES["coffre"], "clavier"), "touche Coffre"))[1], union_visible("clavier")[2]
+        shell(f"input swipe {large * 7 // 10} {y} {large // 10} {y} 300")
+        time.sleep(0.5 * LENTEUR)
+    raise Echec(f"absent de la bande du clavier : {quoi} ; on y lit : {lisible('clavier')[:200]}")
 
 
 def touches(fs=None):
@@ -443,6 +510,37 @@ def photo(nom):
 
 
 photo.rang = 1
+
+
+def protege():
+    """L'écran de l'appli est-il interdit de capture ?"""
+    vues = re.split(r"\n\s*Window #", shell("dumpsys window windows"))
+    return any(re.search(r"\bfl=[^\n]*\bSECURE\b", v) for v in vues if re.match(rf"[^\n]*{re.escape(PAQUET)}/", v))
+
+
+# ─── Fichiers : l'écran d'Android où l'on choisit un endroit ou un fichier ────────────────────────────────────────────
+
+def sauvegardes():
+    return shell("find /sdcard/ -name 'trousseau-*.json' 2>/dev/null").splitlines()
+
+
+def enregistrer_le_fichier():
+    """Accepte le nom et l'endroit proposés (Téléchargements, la première fois). Rend le chemin du nouveau fichier."""
+    avant = sauvegardes()
+    toucher(SYSTEME["enregistrer_ici"], "fichiers", 20, "« Enregistrer » dans le choix de l'endroit", Panne)
+    return attendre(lambda: [x for x in sauvegardes() if x not in avant], "le fichier de la sauvegarde", 20)[0]
+
+
+def choisir_le_fichier(nom):
+    """Parmi les fichiers récents, qu'Android montre d'abord, sinon dans Téléchargements."""
+    attendre(lambda: any(noeuds("fichiers")), "choix du fichier", 20)
+    fichier = f"dit={re.escape(nom)}"
+    if not attendre(lambda: trouver(fichier, "fichiers"), "", 6, sinon=None):
+        toucher(SYSTEME["tiroir"], "fichiers", quoi="menu des emplacements", sinon=Panne)
+        toucher(SYSTEME["telechargements"], "fichiers", quoi="Téléchargements", sinon=Panne)
+    photo("choix-du-fichier")
+    toucher(fichier, "fichiers", quoi=nom, sinon=Panne)
+
 
 # ─── Empreinte ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -617,10 +715,10 @@ def regler():
 
 
 def installer(apk, quoi):
-    if ARGS.deja_installees:
-        return
     r = adb("install", "--no-incremental", "-r", "-t", str(apk), delai=180)
     if "Success" not in r:
+        if re.search("UPDATE_INCOMPATIBLE|VERSION_DOWNGRADE", r):  # autre clé de signature, ou numéro de version plus petit
+            raise Echec(f"le téléphone refuse {quoi} : {r.strip()[-300:]}")
         if "NO_MATCHING_ABIS" in r:
             raise Panne(f"{quoi} n'a pas de bibliothèque pour ce téléphone ({shell('getprop ro.product.cpu.abilist').strip()})"
                         " : l'émulateur demande x86_64")
@@ -707,6 +805,15 @@ def choisir_clavier():
     return ime
 
 
+def reinstaller(apk):
+    """Comme sur un téléphone neuf : l'appli d'avant et son coffre disparaissent."""
+    adb("uninstall", PAQUET)
+    installer(apk, "l'appli")
+    en_francais()
+    choisir_clavier()
+    PRESENTES.clear()
+
+
 def ouvrir_appli():
     ecran = shell(f"cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {PAQUET}").strip().splitlines()[-1]
     if "/" not in ecran:
@@ -719,6 +826,7 @@ def ouvrir_appli():
 
 SCENARIOS = {}
 CONSTATS = []  # ceux du scénario en cours : (vrai ou faux, phrase)
+NOTE = "pour information : "
 
 
 def scenario(f):
@@ -733,6 +841,12 @@ def verifier(vrai, quoi, detail=""):
     return bool(vrai)
 
 
+def noter(texte):
+    """Sans incidence sur le résultat, mais à savoir : se lit dans le bilan."""
+    CONSTATS.append((True, NOTE + texte))
+    dire("  · " + texte)
+
+
 def verifier_valeur(champ, attendue, quoi, ecran=None, delai=8):
     ok = attendre(lambda: valeur(champ, ecran) == attendue, "", delai, sinon=None)
     return verifier(ok, quoi, "" if ok else f"attendu « {attendue} », lu « {valeur(champ, ecran)} »")
@@ -742,8 +856,7 @@ def verifier_ecrit(champ, attendue, quoi, ecran):
     """La valeur arrive dans le champ, d'elle-même ou, dans une page web, après l'avoir retouché : sous notre fenêtre
     d'empreinte, un moteur Chromium ancien oublie son champ et ne le retrouve qu'au toucher (remplissage.md, 1.2)."""
     if ecran == "Web" and not attendre(lambda: valeur(champ, ecran), "", 8, sinon=None):
-        dire("  (page web : il faut retoucher le champ)")
-        CONSTATS.append((True, "pour information : page web, la valeur n'arrive qu'après avoir retouché le champ"))
+        noter("page web, la valeur n'arrive qu'après avoir retouché le champ")
         taper_ici(*centre(cible(ecran)["champs"][champ]))
     return verifier_valeur(champ, attendue, quoi, ecran)
 
@@ -766,25 +879,73 @@ def rien_du_coffre(quoi):
         time.sleep(1 * LENTEUR)
 
 
+def montrer(genre):
+    """La liste d'une catégorie, dans l'appli. Coffre vide : pas de pastilles, rien à choisir."""
+    pastille = trouver(REPERES["pastille_" + genre], "appli")
+    if pastille:
+        taper_ici(*centre(pastille))
+        attendre(lambda: trouver(REPERES["ajouter_" + genre], "appli"), "le bouton du bas suit la pastille", 5)
+
+
+def dans_la_liste(cle):
+    montrer(GENRE[cle])
+    return en_defilant(f"dit={re.escape(FICHES[cle]['nom'])}.*", "appli")
+
+
+def toucher_en_bas(repere, quoi):
+    """Le bouton principal d'un écran de saisie : toujours visible, même quand le clavier est ouvert."""
+    b = attendre(lambda: (n := trouver(repere, "appli")) and n["actif"] and n, f"bouton « {quoi} »", 10)
+    if trouver("id=.+ | dit=.+", "clavier") and centre(b)[1] > union_visible("clavier")[1]:
+        raise Echec(f"le bouton « {quoi} » est caché par le clavier")
+    taper_ici(*centre(b))
+
+
 def ajouter_fiche(cle):
+    """Depuis la liste. Un mot de passe ou une carte ne s'enregistrent qu'après l'empreinte, un e-mail sans."""
     fiche, genre = FICHES[cle], GENRE[cle]
-    onglet = trouver(REPERES["genre_" + genre], "appli")
-    if onglet and not trouver(REPERES["ajouter"], "appli"):
-        taper_ici(*centre(onglet))
-    toucher_en_cherchant(REPERES["ajouter"], "appli", "bouton pour ajouter une fiche")
-    if not attendre(lambda: trouver(REPERES["champ_nom"] , "appli") and any(n["saisie"] for n in noeuds("appli")), "", 2, sinon=None):
-        toucher(REPERES["genre_" + genre], "appli", quoi=f"genre de fiche : {genre}")
+    montrer(genre)
+    toucher(REPERES["ajouter_" + genre], "appli", quoi=f"bouton pour ajouter ({genre})")
+    attendre(lambda: trouver(REPERES["enregistrer"], "appli"), "le formulaire", 10)
     for champ, texte in fiche.items():
         remplir(REPERES["champ_" + champ], texte)
     photo(f"formulaire-{cle}")
-    if trouver("id=.+ | dit=.+", "clavier"):
-        shell("input keyevent 4")  # ferme le clavier, qui peut cacher le bouton
-        attendre(lambda: not trouver("id=.+ | dit=.+", "clavier"), "clavier fermé", 5, sinon=None)
-    toucher_en_cherchant(REPERES["enregistrer"], "appli", "bouton pour enregistrer")
-    if attendre(invite, "", 4, sinon=None):  # selon la clé choisie, enregistrer demande aussi l'empreinte
+    toucher_en_bas(REPERES["enregistrer"], "Enregistrer")
+    if genre != "email":
         donner_empreinte("enregistrer")
-    attendre(lambda: fiche["nom"] in lisible("appli") and not any(n["saisie"] and n["vise"] for n in noeuds("appli")),
-             f"« {fiche['nom']} » dans la liste", 15)
+    attendre_la_liste(cle)
+    if b := trouver(REPERES["compris"], "appli"):
+        photo("premiere-aide")
+        taper_ici(*centre(b))
+        attendre(lambda: not trouver(REPERES["compris"], "appli"), "l'aide disparaît", 5)
+
+
+def fermer_le_clavier():
+    if trouver("id=.+ | dit=.+", "clavier"):  # sinon « Retour » quitterait l'écran
+        shell("input keyevent 4")
+        attendre(lambda: not trouver("id=.+ | dit=.+", "clavier"), "le clavier se ferme", 5)
+
+
+def attendre_la_liste(cle):
+    """La liste, avec cette fiche sous les yeux : c'est là qu'on revient après avoir enregistré."""
+    def vue():
+        fs = fenetres()
+        return trouver(REPERES["ajouter_" + GENRE[cle]], "appli", fs) and FICHES[cle]["nom"] in lisible("appli", fs)
+    attendre(vue, f"« {FICHES[cle]['nom']} » dans la liste", 15)
+
+
+def ouvrir_fiche(cle):
+    """La page d'une fiche, dans l'appli : après l'empreinte, sauf pour un e-mail. Rend tout ce qui s'y lit ; un secret n'y
+    est qu'annoncé (« Mot de passe affiché à l'écran »), pour que TalkBack ne le dise pas à voix haute."""
+    n = dans_la_liste(cle)
+    if not n:
+        raise Echec(f"« {FICHES[cle]['nom']} » absent de la liste")
+    taper_ici(*centre(n))
+    if GENRE[cle] != "email":
+        donner_empreinte("lire la fiche")
+    attendre(lambda: not trouver(REPERES["ajouter_" + GENRE[cle]], "appli") and any(noeuds("appli")), "la page de la fiche", 10)
+    vu = lisible("appli")
+    en_defilant(REPERES["supprimer"], "appli")  # tout en bas
+    return vu + "\n" + lisible("appli")
 
 
 def champ_de_saisie(repere):
@@ -801,8 +962,9 @@ def champ_de_saisie(repere):
     return None
 
 
-def remplir(repere, texte):
-    """Remplit un champ de NOTRE formulaire par des touches envoyées au système : ici on n'essaie pas le clavier."""
+def remplir(repere, texte, a_effacer=0):
+    """Remplit un champ de NOTRE formulaire par des touches envoyées au système : ici on n'essaie pas le clavier.
+    a_effacer : longueur de ce que le champ contient déjà."""
     for _ in range(5):
         n = attendre(lambda: champ_de_saisie(repere), "", 2, sinon=None)
         if n:
@@ -818,6 +980,8 @@ def remplir(repere, texte):
     else:
         raise Echec(f"champ touché, mais pas choisi : {repere}")
     time.sleep(0.4 * LENTEUR)
+    if a_effacer:  # aller au bout, puis autant de retours en arrière
+        shell("input keyevent 123" + " 67" * a_effacer)
     shell("input text " + shlex.quote(texte.replace(" ", "%s")))
 
 
@@ -831,19 +995,25 @@ def fiches_pretes(*cles):
     ouvrir_appli()
     for cle in cles:
         if cle not in PRESENTES:
-            if FICHES[cle]["nom"] not in lisible("appli"):
+            if not dans_la_liste(cle):
                 ajouter_fiche(cle)
             PRESENTES.add(cle)
 
 
 def ouvrir_coffre():
+    """Le panneau du coffre à la place des touches. Les trois pastilles remplacent alors les mots de la bande."""
     toucher(REPERES["coffre"], "clavier", quoi="touche Coffre dans la bande du clavier")
+    attendre(lambda: trouver(REPERES["panneau_motdepasse"], "clavier"), "le panneau et ses pastilles", 8)
 
 
 def choisir_fiche(cle):
     """Touche Coffre, puis la fiche. S'arrête quand le système demande l'empreinte."""
     ouvrir_coffre()
-    toucher_en_cherchant(f"dit=.*{re.escape(FICHES[cle]['nom'])}.*", "clavier", f"« {FICHES[cle]['nom']} » dans le panneau")
+    fiche = f"dit={re.escape(FICHES[cle]['nom'])}.*"
+    if not attendre(lambda: trouver(fiche, "clavier"), "", 3, sinon=None):
+        verifier(False, "le panneau s'ouvre sur ce que le champ attend", lisible("clavier")[:200])
+        toucher(REPERES["panneau_" + GENRE[cle]], "clavier")
+    toucher_en_cherchant(fiche, "clavier", f"« {FICHES[cle]['nom']} » dans le panneau")
     attendre(invite, "demande d'empreinte après avoir touché la fiche", 15)
 
 
@@ -867,7 +1037,7 @@ def passer_a(champ, ecran):
 def ajouter_partie(partie, champ, ecran, attendue):
     """Une autre partie de la fiche déjà ouverte, par son bouton dans la bande : aucune nouvelle empreinte."""
     passer_a(champ, ecran)
-    toucher(REPERES["piece_" + partie], "clavier", quoi=f"bouton « {partie} » dans la bande")
+    toucher_dans_la_bande(REPERES["piece_" + partie], f"bouton « {partie} »")
     verifier_valeur(champ, attendue, f"{ecran} : {partie} écrit par son bouton, sans nouvelle empreinte", ecran)
     verifier(not invite(), f"{ecran} : aucune empreinte redemandée pour {partie}")
 
@@ -966,21 +1136,72 @@ def site_intact():
 
 @scenario
 def ajouter():
-    """Les fiches s'enregistrent ; on lit les noms, identifiants, 4 derniers chiffres et adresses, jamais les secrets."""
-    fiches_pretes(*FICHES)
+    """Coffre vide, puis quatre fiches : noms, identifiants, adresses et 4 derniers chiffres se lisent, les secrets jamais."""
     ouvrir_appli()
-    vu = lisible("appli")
-    for _ in range(4):
-        if all(v in vu for v in VISIBLES):
-            break
-        glisser_vers_le_haut("appli")
+    if not trouver(REPERES["pastille_motdepasse"], "appli"):  # sinon, un essai précédent a déjà rempli le coffre
+        photo("coffre-vide")
+        for genre in ("motdepasse", "carte", "email"):
+            verifier(trouver(REPERES["ajouter_" + genre], "appli"), f"coffre vide : une ligne pour ajouter ({genre})")
+        verifier(trouver(REPERES["restaurer"], "appli"), "coffre vide : on peut aussi restaurer une sauvegarde")
+    fiches_pretes(*QUATRE)
+    ouvrir_appli()
+    vu = ""
+    for genre in ("motdepasse", "carte", "email"):
+        montrer(genre)
         vu += "\n" + lisible("appli")
+        photo(f"liste-{genre}")
     for v in VISIBLES:
         verifier(v in vu, f"« {v} » se lit sans empreinte")
     verifier("4242" in vu, "les 4 derniers chiffres de la carte se lisent sans empreinte")
     for s in SECRETS + [FICHES["carte"]["expiration"]]:
         verifier(s not in vu, f"« {s} » reste caché")
-    photo("liste")
+
+
+@scenario
+def propositions():
+    """Champ de mot de passe vide : les noms des fiches sont déjà dans la bande. Un appui, une empreinte, c'est écrit."""
+    fiches_pretes("motdepasse", "autre", "carte")
+    for cle, champ, attendue, ecran in (("motdepasse", "motdepasse", FICHES["motdepasse"]["motdepasse"], "Natif"),
+                                        ("autre", "motdepasse", FICHES["autre"]["motdepasse"], "Web"),
+                                        ("carte", "carte", GROUPES, "Natif")):
+        refermer_le_coffre()
+        viser(champ, ecran)
+        nom = FICHES[cle]["nom"]
+        toucher_dans_la_bande(f"dit={re.escape(nom)}", f"« {nom} », proposé avant toute frappe")
+        attendre(invite, "demande d'empreinte après avoir touché le nom", 15)
+        photo(f"proposition-{cle}")
+        verifier(valeur(champ, ecran) == "", f"{ecran}, « {champ} » : rien n'est écrit avant l'empreinte")
+        donner_empreinte("proposition")
+        verifier_ecrit(champ, attendue, f"{ecran}, « {champ} » : le nom touché, puis l'empreinte, et c'est écrit", ecran)
+    verifier(trouver(REPERES["piece_expiration"], "clavier"), "les autres parties de la carte sont offertes")
+    toucher_dans_la_bande(REPERES["refermer_fiche"], "la croix à droite des boutons")
+    verifier(attendre(lambda: not trouver(REPERES["piece_expiration"], "clavier"), "", 5, sinon=None), "la croix les fait disparaître")
+
+
+@scenario
+def panneau():
+    """Le panneau s'ouvre sur ce que le champ attend ; ses pastilles montrent les autres fiches, jamais un secret."""
+    fiches_pretes(*QUATRE)
+    fiches = {g: {FICHES[c]["nom"] for c in QUATRE if GENRE[c] == g} for g in ("motdepasse", "carte", "email")}
+
+    def montre(genre, quoi):
+        vus = lambda: {FICHES[c]["nom"] for c in QUATRE if FICHES[c]["nom"] in lisible("clavier")}
+        ok = attendre(lambda: vus() == fiches[genre], "", 4, sinon=None)
+        verifier(ok, quoi, "" if ok else f"attendu {fiches[genre]}, vu {vus()}")
+
+    for champ, genre in (("motdepasse", "motdepasse"), ("carte", "carte"), ("email", "email"), ("message", "motdepasse")):
+        viser(champ)
+        ouvrir_coffre()
+        montre(genre, f"champ « {champ} » : le panneau s'ouvre sur les bonnes fiches")
+    for genre in ("motdepasse", "carte", "email"):
+        toucher(REPERES["panneau_" + genre], "clavier")
+        montre(genre, f"pastille touchée ({genre}) : ses fiches, et elles seules")
+        photo(f"panneau-{genre}")
+        vu = lisible("clavier")
+        verifier(not [s for s in SECRETS if s in vu], f"aucun secret dans le panneau ({genre})", vu[:200])
+    toucher(f"dit={re.escape(FICHES['email']['nom'])}.*", "clavier")
+    verifier_valeur("message", FICHES["email"]["adresse"], "l'adresse touchée dans le panneau s'écrit")
+    verifier(not invite(), "sans empreinte")
 
 
 @scenario
@@ -992,7 +1213,7 @@ def mot_de_passe():
         refermer_le_coffre()
         viser("motdepasse", ecran)
         choisir_fiche("motdepasse")
-        photo(f"empreinte-{ecran}")
+        photo(f"empreinte-{ecran}")  # la demande nomme la fiche
         verifier(valeur("motdepasse", ecran) == "", f"{ecran} : rien n'est écrit avant l'empreinte")
         donner_empreinte("mot de passe")
         verifier_ecrit("motdepasse", f["motdepasse"], f"{ecran} : le mot de passe est écrit", ecran)
@@ -1011,19 +1232,21 @@ def carte():
     """Numéro après l'empreinte, puis expiration, CVC et titulaire par les boutons de la bande."""
     fiches_pretes("carte")
     f = FICHES["carte"]
-    groupes = "4242 4242 4242 4242"
     for ecran, naif in (("Natif", True), ("Web", False)):
         refermer_le_coffre()
         viser("carte", ecran)
         choisir_fiche("carte")
         donner_empreinte("carte")
-        verifier_ecrit("carte", groupes, f"{ecran} : le numéro est écrit", ecran)
+        verifier_ecrit("carte", GROUPES, f"{ecran} : le numéro est écrit", ecran)
+        verifier(attendre(lambda: f"Expire {f['expiration']}" in lisible("clavier"), "", 5, sinon=None),
+                 f"{ecran} : le bouton de la date la montre, pour la comparer à ce que la page a pris")
+        verifier(not [s for s in SECRETS if s in lisible("clavier")], f"{ecran} : aucun autre bouton ne montre de valeur")
         ajouter_partie("expiration", "expiration", ecran, f["expiration"])
         if naif:  # champ qui ajoute lui-même le « / » et coupe à 5 caractères
             ajouter_partie("expiration", "expiration_naif", ecran, f["expiration"])
         ajouter_partie("cvc", "cvc", ecran, f["cvc"])
         ajouter_partie("titulaire", "nom", ecran, f["titulaire"])
-        verifier(valeur("carte", ecran) == groupes, f"{ecran} : le numéro n'a pas bougé")
+        verifier(valeur("carte", ecran) == GROUPES, f"{ecran} : le numéro n'a pas bougé")
         verifier(not cible(ecran).get("presse_papiers"), f"{ecran} : rien dans le presse-papiers")
         photo(f"carte-{ecran}")
 
@@ -1031,15 +1254,25 @@ def carte():
 @scenario
 def email_sans_empreinte():
     """Dans un champ e-mail, l'adresse enregistrée est proposée dans la bande et s'écrit sans empreinte."""
-    fiches_pretes("email")
-    refermer_le_coffre()  # tant qu'une fiche est ouverte, ses parties occupent la bande à la place des adresses
+    fiches_pretes("motdepasse", "email")
     adresse = FICHES["email"]["adresse"]
+    puce = f"dit=.*{re.escape(adresse)}.*"
+    refermer_le_coffre()
     for ecran in ("Natif", "Web"):
         viser("email", ecran)
         photo(f"email-{ecran}")
-        toucher(f"dit=.*{re.escape(adresse)}.*", "clavier", quoi="adresse proposée dans la bande")
+        toucher_dans_la_bande(puce, "l'adresse enregistrée")
         verifier_valeur("email", adresse, f"{ecran} : l'adresse est écrite", ecran)
         verifier(not invite(), f"{ecran} : aucune empreinte demandée")
+    # Juste après un mot de passe, la bande garde les boutons de la fiche : l'adresse doit venir à leur suite.
+    viser("motdepasse")
+    choisir_fiche("motdepasse")
+    donner_empreinte("mot de passe")
+    verifier_valeur("motdepasse", FICHES["motdepasse"]["motdepasse"], "un mot de passe est écrit")
+    passer_a("email", "Natif")
+    verifier(attendre(lambda: trouver(REPERES["piece_identifiant"], "clavier"), "", 5, sinon=None), "fiche ouverte : ses boutons sont là")
+    toucher_dans_la_bande(puce, "l'adresse enregistrée, après les boutons de la fiche ouverte")
+    verifier_valeur("email", adresse, "fiche ouverte : l'adresse s'écrit aussi")
 
 
 @scenario
@@ -1056,8 +1289,6 @@ def annulation():
     vu = lisible("clavier")
     verifier(not trouver(REPERES["piece_motdepasse"], "clavier"), "la bande ne propose pas le mot de passe", vu[:200])
     passer_a("texte", "Natif")
-    if not touche("a", touches()) and not touche("A", touches()):
-        ouvrir_coffre()  # le panneau est resté ouvert : la même touche le referme
     ecrire("abc")
     verifier(attendre(lambda: (valeur("texte") or "").lower() == "abc", "", 5, sinon=None), "le clavier écrit toujours", str(valeur("texte")))
     # Un autre champ passe devant pendant la demande (notification touchée, appel…) : la valeur ne doit pas y tomber.
@@ -1132,19 +1363,21 @@ def une_minute():
 @scenario
 def verrouillage():
     """Par-dessus l'écran verrouillé (réponse rapide, appel), le clavier ne montre rien du coffre."""
-    fiches_pretes(*FICHES)
+    fiches_pretes(*QUATRE)
     adresse = FICHES["email"]["adresse"]
     verrouiller()
     try:
-        shell(f"am start --activity-clear-top -n {CIBLE}/.SurVerrou --es champ email --ez vider true")
-        attendre(lambda: (e := cible("SurVerrou")) and e["premier_plan"] and e["clavier"], "clavier sur l'écran verrouillé", 20)
-        verifier(cible("SurVerrou")["verrouille"], "le téléphone est bien verrouillé")
-        time.sleep(1.5 * LENTEUR)
-        photo("verrouille")
-        rien_du_coffre("téléphone verrouillé")
-        if not cible("SurVerrou")["premier_plan"]:
-            shell("input keyevent 4")
-        verifier(not cible("SurVerrou")["champs"]["email"]["valeur"], "rien n'est écrit")
+        for champ in ("email", "motdepasse"):
+            shell(f"am start --activity-clear-top -n {CIBLE}/.SurVerrou --es champ {champ} --ez vider true")
+            attendre(lambda: (e := cible("SurVerrou")) and e["premier_plan"] and e["clavier"] and e["champs"][champ]["vise"],
+                     f"clavier sur l'écran verrouillé, champ « {champ} »", 20)
+            verifier(cible("SurVerrou")["verrouille"], "le téléphone est bien verrouillé")
+            time.sleep(1.5 * LENTEUR)
+            photo(f"verrouille-{champ}")
+            rien_du_coffre(f"téléphone verrouillé, champ « {champ} »")
+            if not cible("SurVerrou")["premier_plan"]:
+                shell("input keyevent 4")
+            verifier(not cible("SurVerrou")["champs"][champ]["valeur"], "rien n'est écrit")
     finally:
         deverrouiller()
     viser("email", "SurVerrou")
@@ -1153,15 +1386,190 @@ def verrouillage():
 
 
 @scenario
+def modifier_supprimer():
+    """Relire une fiche, la modifier sans deuxième empreinte, écrire la nouvelle valeur au clavier, puis la supprimer."""
+    fiches_pretes("passagere")
+    f, nom = FICHES["passagere"], f"« {FICHES['passagere']['nom']} »"
+    ouvrir_appli()
+    vu = ouvrir_fiche("passagere")
+    verifier(f["identifiant"] in vu and re.search("(?i)mot de passe.*affiché", vu), "la fiche s'ouvre après l'empreinte", vu[:200])
+    verifier(attendre(protege, "", 3, sinon=None), "écran interdit de capture tant qu'un secret s'y lit")
+    toucher(REPERES["modifier"], "appli")
+    remplir(REPERES["champ_motdepasse"], MODIFIE, len(f["motdepasse"]))
+    toucher_en_bas(REPERES["enregistrer"], "Enregistrer")
+    attendre_la_liste("passagere")
+    verifier(True, "modifier ne redemande pas l'empreinte")
+    verifier(attendre(lambda: not protege(), "", 3, sinon=None), "la liste, elle, peut être capturée")
+    refermer_le_coffre()
+    viser("motdepasse")
+    choisir_fiche("passagere")
+    donner_empreinte("fiche modifiée")
+    verifier_valeur("motdepasse", MODIFIE, "le clavier écrit le nouveau mot de passe")
+
+    ouvrir_appli()
+    ouvrir_fiche("passagere")
+    toucher(REPERES["supprimer"], "appli")
+    attendre(lambda: f"Supprimer {nom} ?" in lisible("appli"), "la question avant d'effacer", 5)
+    photo("supprimer")
+    toucher(REPERES["confirmer"], "appli", quoi="Supprimer")
+    PRESENTES.discard("passagere")
+    attendre(lambda: trouver(REPERES["ajouter_motdepasse"], "appli"), "retour à la liste", 10)
+    verifier(not dans_la_liste("passagere"), f"{nom} n'est plus dans la liste")
+    viser("motdepasse")
+    verifier(f["nom"] not in lisible("clavier"), "ni proposé par le clavier")
+    ouvrir_coffre()
+    time.sleep(1 * LENTEUR)
+    verifier(f["nom"] not in lisible("clavier"), "ni dans son panneau")
+
+
+@scenario
+def recherche():
+    """À partir de neuf fiches, un champ cherche dans les trois catégories à la fois, sans tenir compte des majuscules."""
+    fiches_pretes(*QUATRE, *CONTACTS)
+    ouvrir_appli()
+    noms = {FICHES[c]["nom"] for c in QUATRE + CONTACTS}
+    trouvees = lambda: {n for n in noms if n in lisible("appli")}
+    remplir(REPERES["champ_rechercher"], "FICTI")
+    fermer_le_clavier()  # il cache la fin de la liste
+    ok = attendre(lambda: trouvees() == {FICHES[c]["nom"] for c in QUATRE}, "", 8, sinon=None)
+    verifier(ok, "« FICTI » trouve les quatre fiches qui le contiennent, et elles seules", "" if ok else f"trouvé {trouvees()}")
+    photo("recherche")
+    remplir(REPERES["champ_rechercher"], "zzz", len("FICTI"))
+    verifier(attendre(lambda: "Aucune fiche trouvée." in lisible("appli"), "", 8, sinon=None), "« zzz » : aucune fiche trouvée")
+
+
+@scenario
+def reglages():
+    """Réglages du clavier, sauvegarde et licences : chaque écran s'ouvre, et « Retour » en revient."""
+    ouvrir_appli()
+    toucher(REPERES["reglages"], "appli")
+    for ligne in ("reglages_clavier", "sauvegarde", "licences"):
+        toucher(REPERES[ligne], "appli")
+        attendre(lambda: any(noeuds("appli")) and not trouver(REPERES[ligne], "appli"), f"l'écran « {ligne} »", 15)
+        time.sleep(1.5 * LENTEUR)  # un écran qui s'arrête en s'ouvrant ramène aux réglages
+        verifier(any(noeuds("appli")) and not trouver(REPERES[ligne], "appli"), f"« {ligne} » s'ouvre et reste ouvert")
+        photo(ligne)
+        if ligne == "licences":
+            toucher(REPERES["lire_licence"], "appli")
+            verifier(attendre(lambda: "GNU GENERAL PUBLIC LICENSE" in lisible("appli"), "", 8, sinon=None), "le texte de la licence se lit")
+            shell("input keyevent 4")
+            attendre(lambda: trouver(REPERES["lire_licence"], "appli"), "retour à la liste des licences", 8)
+        shell("input keyevent 4")
+        attendre(lambda: trouver(REPERES[ligne], "appli"), f"retour aux réglages depuis « {ligne} »", 10)
+
+
+def fichiers_muets():
+    """Cherche les secrets, tels quels, dans tout ce que l'appli a écrit pour elle-même."""
+    if not RACINE:
+        return dire("  (image sans root : fichiers de l'appli non inspectés)")
+    motifs = " ".join("-e " + shlex.quote(s) for s in SECRETS)
+    r = shell(f"grep -rlF {motifs} /data/user/0/{PAQUET} /data/user_de/0/{PAQUET} 2>/dev/null").strip()
+    verifier(not r, "aucun secret dans les fichiers de l'appli", r[:300])
+
+
+@scenario
+def discretion():
+    """Aucun secret dans les suggestions ni dans les fichiers de l'appli ; un mot de passe copié s'efface en une minute."""
+    fiches_pretes("motdepasse", "autre")
+    for cle in ("motdepasse", "autre"):
+        s = FICHES[cle]["motdepasse"]
+        viser("message")
+        debut = re.match(r"\w+", s)[0]
+        ecrire(debut.lower())
+        time.sleep(1 * LENTEUR)
+        suite, vu = s[len(debut):], lisible("clavier")
+        verifier(suite not in vu, f"« {debut.lower()} » ne fait pas proposer la suite du mot de passe", vu[:200])
+
+    presse = lambda: cible("Natif").get("presse_papiers") or ""
+    secret = FICHES["motdepasse"]["motdepasse"]
+    ouvrir_appli()
+    ouvrir_fiche("motdepasse")
+    toucher(REPERES["copier"], "appli")
+    copie = time.monotonic()
+    verifier(attendre(lambda: "Copié, effacé dans une minute" in lisible("appli"), "", 5, sinon=None), "« Copié, effacé dans une minute »")
+    viser("message")
+    vu = lisible()  # avec l'aperçu qu'Android affiche de lui-même
+    verifier(secret not in vu, "ni Android ni la bande du clavier ne montrent ce qui vient d'être copié", vu[:300])
+    verifier(attendre(lambda: presse() == secret, "", 5, sinon=None), "il peut être collé dans une autre appli")
+    fichiers_muets()  # l'historique du presse-papiers de HeliBoard en est un
+    time.sleep(max(0.0, copie + MINUTE + 5 - time.monotonic()))
+    verifier(attendre(lambda: not presse(), "", 10, sinon=None), "une minute plus tard, le presse-papiers est vide")
+
+
+@scenario
+def sauvegarde():
+    """Une sauvegarde illisible sans sa phrase ; sur un téléphone neuf, elle rend toutes les fiches."""
+    fiches_pretes(*QUATRE)
+    ouvrir_appli()
+    toucher(REPERES["reglages"], "appli")
+    attendre(lambda: any(noeuds("appli")) and not trouver(REPERES["reglages"], "appli"), "l'écran des réglages", 10)
+    for etape in ("sauvegarde", "sauvegarder"):
+        toucher(REPERES[etape], "appli")
+    remplir(REPERES["champ_phrase"], PHRASE)
+    verifier(attendre(protege, "", 3, sinon=None), "l'écran de la phrase est interdit de capture")
+    toucher_en_bas(REPERES["continuer"], "Continuer")
+    donner_empreinte("sauvegarder")
+    chemin = enregistrer_le_fichier()
+    attendre(lambda: "Sauvegarde enregistrée." in lisible("appli"), "« Sauvegarde enregistrée. »", 40)
+    photo("sauvegarde-enregistree")
+    toucher(REPERES["ok"], "appli")
+    contenu = shell(f"cat {shlex.quote(chemin)}")
+    verifier(re.search(r'"format"\s*:\s*"trousseau"', contenu), f"{chemin} est une sauvegarde de Trousseau", contenu[:200])
+    en_clair = [v for v in VISIBLES + SECRETS if v in contenu]
+    verifier(not en_clair, "ni nom, ni adresse, ni secret ne s'y lit", str(en_clair))
+    fichiers_muets()
+
+    revenues = set(PRESENTES)
+    reinstaller(ARGS.appli)
+    ouvrir_appli()
+    toucher(REPERES["restaurer"], "appli", quoi="« Restaurer une sauvegarde », coffre vide")
+    attendre(lambda: trouver("dit=sauvegarde", "appli"), "l'écran « Sauvegarde »", 10)
+    toucher(REPERES["restaurer"], "appli")
+    choisir_le_fichier(Path(chemin).name)
+    mauvaise = "quatre renards bleus"
+    remplir(REPERES["champ_phrase"], mauvaise)
+    toucher_en_bas(REPERES["continuer"], "Continuer")
+    verifier(attendre(lambda: "Cette phrase n'ouvre pas ce fichier." in lisible("appli"), "", 20, sinon=None), "une autre phrase n'ouvre rien")
+    photo("mauvaise-phrase")
+    remplir(REPERES["champ_phrase"], PHRASE, len(mauvaise))
+    toucher_en_bas(REPERES["continuer"], "Continuer")
+    donner_empreinte("restaurer")
+    attendre(lambda: "Sauvegarde restaurée." in lisible("appli"), "« Sauvegarde restaurée. »", 40)
+    photo("sauvegarde-restauree")
+    m = re.search(r"(\d+) fiches ajoutées", lisible("appli"))
+    verifier(m and int(m[1]) >= len(revenues), f"les {len(revenues)} fiches sont annoncées", lisible("appli")[:200])
+    toucher(REPERES["ok"], "appli")
+    attendre(lambda: trouver(REPERES["pastille_motdepasse"], "appli"), "la liste, après la restauration", 10)
+    PRESENTES.update(revenues)
+    for cle in QUATRE:
+        verifier(dans_la_liste(cle), f"« {FICHES[cle]['nom']} » est revenu")
+    for cle, champ, attendue in (("motdepasse", "motdepasse", FICHES["motdepasse"]["motdepasse"]), ("carte", "carte", GROUPES)):
+        viser(champ)
+        choisir_fiche(cle)
+        donner_empreinte("après la restauration")
+        verifier_valeur(champ, attendue, f"« {FICHES[cle]['nom']} », revenu, s'écrit au clavier")
+    for partie, champ in (("expiration", "expiration"), ("cvc", "cvc"), ("titulaire", "nom")):
+        ajouter_partie(partie, champ, "Natif", FICHES["carte"][partie])
+
+
+@scenario
 def mise_a_jour():
-    """Une nouvelle version s'installe par-dessus : clavier toujours choisi, coffre intact, empreinte toujours valable."""
-    fiches_pretes("motdepasse", "carte", "email")
+    """La nouvelle version s'installe par-dessus la publiée : clavier toujours choisi, coffre intact, empreinte valable."""
+    cles = ("motdepasse", "carte", "email")
+    if ARGS.ancienne:
+        try:
+            reinstaller(ARGS.ancienne)
+            fiches_pretes(*cles)
+        except Echec as e:  # ses écrans ne sont plus ceux que le pilote connaît
+            noter(f"la version publiée n'a pas pu être remplie ({e}) : mise à jour essayée d'une version à elle-même")
+            reinstaller(ARGS.appli)
+    fiches_pretes(*cles)
+    jouer.octet = fin_du_journal()  # les faux pas de la version publiée ne comptent pas
     installer(ARGS.appli, "la mise à jour")
     time.sleep(3 * LENTEUR)
     ouvrir_appli()
-    vu = lisible("appli")
-    for cle in ("motdepasse", "carte", "email"):
-        verifier(FICHES[cle]["nom"] in vu, f"« {FICHES[cle]['nom']} » est toujours là")
+    for cle in cles:
+        verifier(dans_la_liste(cle), f"« {FICHES[cle]['nom']} » est toujours là")
     verifier(shell("settings get secure default_input_method").startswith(PAQUET), "le clavier est toujours choisi")
     viser("motdepasse")
     choisir_fiche("motdepasse")
@@ -1197,32 +1605,7 @@ def redemarrage():
     choisir_fiche("motdepasse")
     donner_empreinte("après le redémarrage")
     verifier_valeur("motdepasse", FICHES["motdepasse"]["motdepasse"], "le mot de passe se déchiffre après le redémarrage")
-
-
-@scenario
-def discretion():
-    """Aucun secret dans le journal du téléphone, dans les fichiers de l'appli ni dans le presse-papiers."""
-    journal = (SORTIE / "journal.txt").read_text("utf-8", "replace")
-    for s in SECRETS:
-        lignes = [x for x in journal.splitlines() if s in x and " adbd " not in x]  # Android 17 y note nos propres commandes
-        verifier(not lignes, f"« {s} » absent du journal", "\n".join(lignes[:2])[:300])
-    if RACINE:
-        for s in SECRETS:
-            r = shell(f"grep -rlF {shlex.quote(s)} /data/user/0/{PAQUET} /data/user_de/0/{PAQUET} /data/app 2>/dev/null")
-            verifier(not r.strip(), f"« {s} » absent des fichiers de l'appli", r.strip()[:300])
-    else:
-        dire("  (image sans root : fichiers de l'appli non inspectés)")
-    for s in (FICHES["motdepasse"]["motdepasse"], FICHES["autre"]["motdepasse"]):
-        viser("message")
-        debut = re.match(r"\w+", s)[0]
-        ecrire(debut.lower())
-        time.sleep(1 * LENTEUR)
-        suite, vu = s[len(debut):], lisible("clavier")
-        verifier(suite not in vu, f"« {debut.lower()} » ne fait pas proposer la suite du mot de passe", vu[:200])
-    verifier(not cible("Natif").get("presse_papiers"), "presse-papiers vide")
-    ouvrir_appli()
-    protege = re.search(rf"Window\{{[^}}]*{re.escape(PAQUET)}.*?fl=[^\n]*SECURE", shell("dumpsys window windows"), re.S)
-    CONSTATS.append((True, f"pour information : écran de l'appli {'protégé des' if protege else 'visible dans les'} captures"))
+    fichiers_muets()
 
 
 # ═══ 6. JOUER ET RENDRE COMPTE ════════════════════════════════════════════════════════════════════════════════════════
@@ -1246,6 +1629,10 @@ def diagnostic(nom):
         photo(f"panne-{nom}")
     except Exception as e:
         dire(f"  (capture : {e})")
+
+
+def fin_du_journal():
+    return (SORTIE / "journal.txt").stat().st_size
 
 
 def journal_depuis(octet):
@@ -1283,6 +1670,11 @@ def plantages(depuis):
     return list(dict.fromkeys(trouves))  # le journal est relu depuis le début quand la recopie est relancée
 
 
+def fuites(depuis):
+    """Lignes du journal où se lit un secret, sauf nos propres commandes, qu'Android 17 y note (adbd)."""
+    return [x.strip()[:300] for x in journal_depuis(depuis).splitlines() if any(s in x for s in SECRETS) and " adbd " not in x][:3]
+
+
 def remettre_en_place():
     """Repart d'un écran propre, quoi qu'il soit arrivé au scénario précédent."""
     if verrouille():
@@ -1303,7 +1695,7 @@ def jouer(nom):
     f = SCENARIOS[nom]
     dire(f"▶ {nom} — {f.__doc__}")
     CONSTATS.clear()
-    debut, octet, etat, erreur = time.monotonic(), (SORTIE / "journal.txt").stat().st_size, "réussi", ""
+    debut, jouer.octet, etat, erreur = time.monotonic(), fin_du_journal(), "réussi", ""
     avant = systeme()
     signal.signal(signal.SIGALRM, trop_long)
     signal.alarm(int(300 * LENTEUR))
@@ -1319,14 +1711,16 @@ def jouer(nom):
     finally:
         signal.alarm(0)
     time.sleep(0.5)
-    arrets = plantages(octet)
+    arrets = plantages(jouer.octet)
     for a in arrets:
         verifier(False, "l'appli s'est arrêtée brutalement", a)
+    for ligne in fuites(jouer.octet):
+        verifier(False, "un secret est écrit dans le journal du téléphone", ligne)
     if any(not ok for ok, _ in CONSTATS):  # même si une panne a suivi : un plantage de l'appli en provoque souvent une
         etat = "raté"
     if etat == "raté" and not arrets and nom != "redemarrage" and systeme() != avant:
         etat = "panne"
-        erreur = f"Android a redémarré tout seul pendant ce scénario ({cause_du_redemarrage(octet)}). {erreur}".strip()
+        erreur = f"Android a redémarré tout seul pendant ce scénario ({cause_du_redemarrage(jouer.octet)}). {erreur}".strip()
     if erreur:
         dire(f"  ✘ {erreur}")
     if etat != "réussi":
@@ -1345,7 +1739,8 @@ def bilan(resultats, appareil):
     lignes = [f"## Essais sur téléphone simulé — {appareil}", "", "| | Scénario | Durée | Détail |", "|---|---|---|---|"]
     for r in resultats:
         rates = [c["quoi"] for c in r["constats"] if not c["ok"]] + ([r["erreur"]] if r["erreur"] else [])
-        detail = "<br>".join(rates) if rates else f"{len(r['constats'])} vérifications"
+        notes = [c["quoi"] for c in r["constats"] if c["quoi"].startswith(NOTE)]
+        detail = "<br>".join((rates or [f"{len(r['constats']) - len(notes)} vérifications"]) + notes)
         detail = detail.replace("|", "\\|").replace("\n", " ")[:600]
         lignes.append(f"| {signes[r['etat']]} | **{r['nom']}** {r['but']} | {r['secondes']} s | {detail} |")
     if any(r["etat"] == "panne" for r in resultats):
@@ -1371,7 +1766,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--appli", required=True, help="l'APK à essayer")
     p.add_argument("--cible", required=True, help="l'APK de l'appli cible (construire.sh)")
-    p.add_argument("--ancienne", help="une version plus ancienne, installée d'abord : la mise à jour devient réelle")
+    p.add_argument("--ancienne", help="la version publiée : la mise à jour s'essaie à partir d'elle")
     p.add_argument("--paquet", help="nom du paquet (sinon lu dans l'APK par aapt2)")
     p.add_argument("--serie", default=SERIE)
     p.add_argument("--sortie", default=str(SORTIE))
@@ -1394,12 +1789,12 @@ def main():
     if inconnus:
         p.error(f"scénarios inconnus : {', '.join(inconnus)} (connus : {', '.join(SCENARIOS)})")
 
-    resultats, appareil, octet = [], "?", (SORTIE / "journal.txt").stat().st_size
+    resultats, appareil, octet = [], "?", fin_du_journal()
     try:
         preparation = [
             ("démarrage", attendre_demarrage), ("droits root", droits_root), ("journal", journal_continu),
-            ("cible", lambda: installer(ARGS.cible, "la cible")),
-            ("appli", lambda: installer(ARGS.ancienne or ARGS.appli, "l'appli")),
+            ("cible", lambda: ARGS.deja_installees or installer(ARGS.cible, "la cible")),
+            ("appli", lambda: ARGS.deja_installees or installer(ARGS.appli, "l'appli")),
             ("français", en_francais), ("réglages", regler), ("yeux", brancher_les_yeux),
             ("code et empreinte", poser_code_et_empreinte), ("clavier", choisir_clavier)]
         debut = time.monotonic()

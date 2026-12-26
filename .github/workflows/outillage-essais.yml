@@ -1,7 +1,6 @@
 # Vérifie l'OUTILLAGE des essais, pas Trousseau : téléphone simulé, code, empreinte, lecture des écrans et du clavier.
-# Le pilote joue ses scénarios sur un « faux Trousseau » (dossier faux/), d'abord sain, puis avec trois défauts
+# Le pilote joue ses scénarios sur un « faux Trousseau » (dossier faux/), d'abord sain, puis avec quatre défauts
 # volontaires qu'il doit voir. Peut donc tourner avant que le vrai Trousseau soit prêt, et sans Gradle.
-# À placer dans .github/workflows/.
 name: Essais de l'outillage
 
 on:
@@ -51,11 +50,11 @@ jobs:
       - name: Démarrage du téléphone simulé
         run: SORTIE=resultats "$ESSAIS/telephone.sh" ${{ matrix.api }} default
 
-      # Sans site_intact, qui demande le vrai correcteur, ni premiere_fois, qui suit les écrans du vrai Trousseau.
+      # Sans ce que le faux n'a pas : l'accueil du clavier (premiere_fois), le correcteur (site_intact), les réglages.
       - name: Appli saine, tout doit réussir
         run: |
           python3 "$ESSAIS/pilote.py" --appli apk/Faux.apk --cible apk/Cible.apk --sortie resultats/sain \
-            --sauf premiere_fois,site_intact
+            --sauf premiere_fois,site_intact,reglages
 
       - name: Défauts volontaires, chacun doit être vu
         run: |
@@ -70,6 +69,7 @@ jobs:
           essai annule annulation
           essai presse mot_de_passe
           essai verrou verrouillage
+          essai clair sauvegarde
 
       - name: Captures, fenêtres et journaux
         if: always()
