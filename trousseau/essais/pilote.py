@@ -79,10 +79,13 @@ CIBLE = "fr.essai.cible"
 YEUX = CIBLE + "/.Yeux"
 SYSTEME = {
     # Demande d'empreinte (com.android.systemui)
-    "invite": "id=(biometric_icon|biometric_icon_frame|biometric_scrollview|lockPassword|lockPattern|button_use_credential)",
+    "invite": "id=(biometric_icon|biometric_icon_frame|biometric_scrollview|lockPassword|lockPattern|button_use_credential|"
+              "cred_pin_pad|compose_credential_view)",
     "invite_code": "id=button_use_credential | dit=(utiliser|use) .*(code|pin|mot de passe|password|schéma|pattern).*",
     "invite_annuler": "id=button_negative | dit=(annuler|cancel)",
-    "saisie_code": "id=(lockPassword|password_entry|pinEntry)",
+    "saisie_code": "id=(lockPassword|password_entry|pinEntry|cred_pin_pad)",
+    "pave": "id=cred_pin_pad",  # Android 17 a son propre pavé de chiffres ; avant, c'est un champ de saisie
+    "pave_valider": "id=key_enter",
     # Pose de l'empreinte (com.android.settings)
     "suite": "dit=(suivant|next|plus|more|j.accepte|i agree|agree|accepter|continuer|continue|démarrer|start|activer)",
     "fini": "dit=(ok|terminé|done|terminer|finish)",
@@ -481,8 +484,13 @@ def donner_code(quoi, pendant=lambda: None):
     attendre(lambda: trouver(SYSTEME["saisie_code"], "systeme"), "saisie du code", 10)
     time.sleep(0.7 * LENTEUR)
     pendant()
-    shell(f"input text {CODE}")
-    shell("input keyevent 66")
+    if trouver(SYSTEME["pave"], "systeme"):
+        for chiffre in CODE:
+            toucher(f"dit={chiffre}", "systeme")
+        toucher(SYSTEME["pave_valider"], "systeme")
+    else:
+        shell(f"input text {CODE}")
+        shell("input keyevent 66")
     attendre(lambda: not invite(), "code accepté", 10)
     refermer_le_coffre.ouvert = time.monotonic()
 
