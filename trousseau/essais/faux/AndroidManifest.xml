@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FAUX TROUSSEAU : modèle réduit (clavier + coffre + empreinte) pour essayer le pilote de test et le circuit
+     clavier -> empreinte -> champ. N'est jamais publié. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.essai.faux"
+    android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <application android:label="Faux Trousseau" android:allowBackup="false" android:debuggable="true"
+        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <activity android:name=".Accueil" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".Empreinte" android:exported="false" android:theme="@style/Transparent"
+            android:excludeFromRecents="true" android:taskAffinity="" android:launchMode="singleInstance"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|uiMode" />
+        <service android:name=".Clavier" android:exported="true" android:permission="android.permission.BIND_INPUT_METHOD"
+            android:label="Faux Trousseau" android:directBootAware="true">
+            <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/methode" />
+        </service>
+    </application>
+</manifest>

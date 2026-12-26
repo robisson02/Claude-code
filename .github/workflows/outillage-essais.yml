@@ -1,0 +1,80 @@
+# Vérifie l'OUTILLAGE des essais, pas Trousseau : téléphone simulé, code, empreinte, lecture des écrans et du clavier.
+# Le pilote joue ses scénarios sur un « faux Trousseau » (dossier faux/), d'abord sain, puis avec trois défauts
+# volontaires qu'il doit voir. Peut donc tourner avant que le vrai Trousseau soit prêt, et sans Gradle.
+# À placer dans .github/workflows/.
+name: Essais de l'outillage
+
+on:
+  push:
+    paths:
+      - "trousseau/essais/**"
+      - ".github/workflows/outillage-essais.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: outillage-essais-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ESSAIS: trousseau/essais
+  LENTEUR: 2 # double toutes les patiences du pilote : la machine de GitHub est partagée
+
+jobs:
+  faux:
+    name: Faux Trousseau, Android ${{ matrix.android }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { android: 14, api: "34" }
+          - { android: 16, api: "36" }
+          - { android: 17, api: "37.0" } # celui que reçoit le Galaxy S24 depuis octobre 2026
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Applis d'essai
+        run: |
+          mkdir -p apk
+          "$ESSAIS/construire.sh" cible apk/Cible.apk
+          "$ESSAIS/construire.sh" faux apk/Faux.apk
+
+      - name: Démarrage du téléphone simulé
+        run: SORTIE=resultats "$ESSAIS/telephone.sh" ${{ matrix.api }} default
+
+      # Sans site_intact, qui demande le vrai correcteur, ni premiere_fois, qui suit les écrans du vrai Trousseau.
+      - name: Appli saine, tout doit réussir
+        run: |
+          python3 "$ESSAIS/pilote.py" --appli apk/Faux.apk --cible apk/Cible.apk --sortie resultats/sain \
+            --sauf premiere_fois,site_intact
+
+      - name: Défauts volontaires, chacun doit être vu
+        run: |
+          essai() { # défaut, scénario qui doit le voir
+            adb shell setprop debug.faux.defaut "$1"
+            code=0
+            python3 "$ESSAIS/pilote.py" --appli apk/Faux.apk --cible apk/Cible.apk --sortie "resultats/defaut-$1" \
+              --deja-installees --seulement "$2" || code=$?
+            [ $code = 1 ] || { echo "::error::défaut « $1 » non vu par le scénario « $2 » (code $code)"; exit 1; }
+            echo "Le défaut « $1 » est bien vu."
+          }
+          essai annule annulation
+          essai presse mot_de_passe
+          essai verrou verrouillage
+
+      - name: Captures, fenêtres et journaux
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: outillage-android-${{ matrix.android }}
+          path: resultats
+          retention-days: 7

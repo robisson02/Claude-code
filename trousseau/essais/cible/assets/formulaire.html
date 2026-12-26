@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulaire d'essai</title>
+<style>
+  body { font: 16px sans-serif; margin: 8px }
+  label { display: block; margin: 6px 0 }
+  input { font: inherit; width: 95%; padding: 6px }
+</style>
+<form onsubmit="return false">
+  <label>Texte <input id="texte" type="text"></label>
+  <label>E-mail <input id="email" type="email" autocomplete="email"></label>
+  <label>Mot de passe <input id="motdepasse" type="password" autocomplete="current-password"></label>
+  <label>Numéro de carte <input id="carte" type="text" inputmode="numeric" autocomplete="cc-number"></label>
+  <label>Expiration MM/AA <input id="expiration" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5"></label>
+  <label>CVC <input id="cvc" type="text" inputmode="numeric" autocomplete="cc-csc" maxlength="4"></label>
+  <label>Titulaire <input id="nom" type="text" autocomplete="cc-name"></label>
+</form>
+<script>
+  // Mise en forme pendant la saisie, comme sur les vraies pages de paiement.
+  const groupe = (champ, pas, sep, max) => champ.addEventListener("input", () => {
+    const c = champ.value.replace(/\D/g, "").slice(0, max);
+    champ.value = c.replace(new RegExp("(\\d{" + pas + "})(?=\\d)", "g"), "$1" + sep);
+  });
+  groupe(document.getElementById("carte"), 4, " ", 16);
+  groupe(document.getElementById("expiration"), 2, "/", 4);
+  // Compte des évènements reçus : un site qui n'en voit aucun croit le champ vide (React, Vue…).
+  const evenements = {};
+  document.querySelectorAll("input").forEach(c => {
+    evenements[c.id] = 0;
+    c.addEventListener("input", () => evenements[c.id]++);
+  });
+  // Page remise à neuf, à la demande du pilote.
+  function vider() {
+    document.activeElement.blur();
+    document.querySelectorAll("input").forEach(c => { c.value = ""; evenements[c.id] = 0; });
+  }
+  // État envoyé à l'appli, qui le rend à « dumpsys activity ».
+  setInterval(() => {
+    const etat = {};
+    document.querySelectorAll("input").forEach(c => {
+      const r = c.getBoundingClientRect();
+      etat[c.id] = { valeur: c.value, vise: document.activeElement === c, evenements: evenements[c.id],
+                     curseur: c.type === "email" ? -1 : c.selectionStart,
+                     x: r.left, y: r.top, l: r.width, h: r.height, echelle: devicePixelRatio };
+    });
+    window.appli && appli.etat(JSON.stringify(etat));
+  }, 300);
+</script>
+</html>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Transparent" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+    <item type="id" name="bande" />
+    <item type="id" name="touche_coffre" />
+    <item type="id" name="panneau" />
+    <item type="id" name="nom" />
+    <item type="id" name="identifiant" />
+    <item type="id" name="motdepasse" />
+    <item type="id" name="numero" />
+    <item type="id" name="expiration" />
+    <item type="id" name="cvc" />
+    <item type="id" name="titulaire" />
+    <item type="id" name="adresse" />
+    <item type="id" name="enregistrer" />
+</resources>
