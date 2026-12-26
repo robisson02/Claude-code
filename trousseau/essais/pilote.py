@@ -498,8 +498,11 @@ def viser(champ, ecran="Natif", vider=True):
             attendre(lambda: not any(c["valeur"] for c in cible(ecran)["champs"].values()), "page vide", sinon=Panne)
         time.sleep(0.5 * LENTEUR)
         taper_ici(*centre(cible(ecran)["champs"][champ]))
-    attendre(lambda: cible(ecran)["champs"][champ]["vise"] and trouver("id=.+ | dit=.+", "clavier"),
-             f"clavier ouvert sur le champ « {champ} » ({ecran})", 20)
+    pret = lambda: cible(ecran)["champs"][champ]["vise"] and trouver("id=.+ | dit=.+", "clavier")
+    if ecran != "Web" and not attendre(pret, "", 15, sinon=None):  # vu une fois sur Android 14 : la cible perd le curseur
+        noter(f"« {champ} » ({ecran}) a perdu le curseur pendant que le clavier s'ouvrait : champ retouché")
+        taper_ici(*centre(cible(ecran)["champs"][champ]))
+    attendre(pret, f"clavier ouvert sur le champ « {champ} » ({ecran})", 20)
     return cible(ecran)
 
 
@@ -1394,7 +1397,7 @@ def verrouillage():
     try:
         for champ in ("email", "motdepasse"):
             shell(f"am start --activity-clear-top -n {CIBLE}/.SurVerrou --es champ {champ} --ez vider true")
-            attendre(lambda: (e := cible("SurVerrou")) and e["premier_plan"] and e["clavier"] and e["champs"][champ]["vise"],
+            attendre(lambda: (e := cible("SurVerrou")) and e["premier_plan"] and e.get("clavier") and e["champs"][champ]["vise"],
                      f"clavier sur l'écran verrouillé, champ « {champ} »", 20)
             verifier(cible("SurVerrou")["verrouille"], "le téléphone est bien verrouillé")
             time.sleep(1.5 * LENTEUR)
@@ -1461,6 +1464,10 @@ def recherche():
     photo("recherche")
     remplir(REPERES["champ_rechercher"], "zzz", len("FICTI"))
     verifier(attendre(lambda: "Aucune fiche trouvée." in lisible("appli"), "", 8, sinon=None), "« zzz » : aucune fiche trouvée")
+    remplir(REPERES["champ_rechercher"], "f", len("zzz"))
+    ecrire("ictif")  # le reste sur notre clavier, touche par touche
+    lu = lambda: (champ_de_saisie(REPERES["champ_rechercher"]) or {}).get("texte")
+    verifier(attendre(lambda: lu() == "fictif", "", 8, sinon=None), "au clavier, aucune lettre ne se perd", f"lu « {lu()} »")
 
 
 def revenir(vu, quoi):
@@ -1620,7 +1627,7 @@ def redemarrage():
     attendre(regarder, "", 40, 1, None)
     shell(f"am start --activity-clear-top -n {CIBLE}/.SurVerrou --es champ email --ez vider true")
     attendre(lambda: (e := cible("SurVerrou")) and e["premier_plan"] and e["champs"], "champs montrés avant le premier déverrouillage", 40)
-    clavier_la = lambda: (e := cible("SurVerrou")) and e["clavier"]
+    clavier_la = lambda: (e := cible("SurVerrou")) and e.get("clavier")  # absent tant que l'écran n'est pas dessiné
     for _ in range(6):  # les derniers réglages du démarrage recréent l'écran et peuvent emporter le clavier : on retouche le champ
         if attendre(clavier_la, "", 5, sinon=None):
             time.sleep(3 * LENTEUR)

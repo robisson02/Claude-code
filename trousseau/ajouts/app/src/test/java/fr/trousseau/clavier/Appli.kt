@@ -18,6 +18,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowManager.LayoutParams.FLAG_SECURE
+import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentDialog
@@ -42,6 +43,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.shadows.ShadowAlertDialog
+import org.robolectric.shadows.ShadowChoreographer
 import org.robolectric.shadows.ShadowDialog
 import org.robolectric.util.ReflectionHelpers
 
@@ -115,6 +117,25 @@ class Appli(fiches: List<Contenu> = emptyList(), clavier: EtatClavier = EtatClav
         attendre()
     }
     fun ecrire(repere: String, texte: String) { noeud(repere).config[SemanticsActions.SetText].action!!(AnnotatedString(texte)); attendre() }
+    /**
+     * Comme un clavier, lettre par lettre dans le champ touché, une toutes les [ms] millisecondes pour une image toutes les 16.
+     * [enCours] : le mot reste souligné jusqu'à la fin. [mesurer] : un service d'accessibilité fait remesurer l'écran entre deux images.
+     */
+    fun taper(texte: String, ms: Long, enCours: Boolean, mesurer: Boolean) {
+        val connexion = activite.window.decorView.findFocus().onCreateInputConnection(EditorInfo())!!
+        ShadowChoreographer.setPaused(true); ShadowChoreographer.setFrameDelay(Duration.ofMillis(16))
+        try {
+            for (i in texte.indices) {
+                if (enCours) connexion.setComposingText(texte.take(i + 1), 1) else connexion.commitText(texte[i].toString(), 1)
+                if (mesurer) vues(activite.window.decorView).filterIsInstance<RootForTest>().forEach { it.measureAndLayoutForTest() }
+                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+            }
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200))
+        } finally {
+            ShadowChoreographer.setPaused(false); ShadowChoreographer.setFrameDelay(Duration.ofMillis(1))
+        }
+        attendre()
+    }
     /** La touche « Suivant », « Rechercher » ou « OK » du clavier, dans ce champ. */
     fun valider(repere: String) { noeud(repere).config[SemanticsActions.OnImeAction].action!!(); attendre() }
     fun regler(valeur: Float) {

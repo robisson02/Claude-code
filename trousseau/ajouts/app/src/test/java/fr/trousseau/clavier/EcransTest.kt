@@ -109,6 +109,16 @@ class EcransTest {
         appli.toucher("rechercher"); assertTrue(appli.clavierOuvert); appli.valider("rechercher"); assertFalse(appli.clavierOuvert, "la loupe montre toute la liste")
     }
 
+    /** Sur un téléphone lent, plusieurs lettres arrivent entre deux images : toutes doivent rester, et dans l'ordre. */
+    @Test fun `taper vite dans la recherche ne perd aucune lettre`() {
+        ouvrir(beaucoup(9)); appli.toucher("rechercher")
+        for (ms in listOf(0L, 5L, 40L)) for (enCours in listOf(false, true)) for (mesurer in listOf(false, true)) {
+            appli.taper("site 003", ms, enCours, mesurer); val cas = "$ms ms, mot en cours : $enCours, écran remesuré : $mesurer"
+            assertEquals("site 003", appli.champ("rechercher"), cas); assertEquals(listOf("Site n° 003"), appli.liste(), cas)
+            appli.toucher("Effacer la recherche"); assertEquals("", appli.champ("rechercher"), cas)
+        }
+    }
+
     /** Android donne « Retour » au dernier arrivé : l'écran, qui l'attend dès la première lettre, passerait devant le clavier. */
     @Test fun `retour ferme le clavier avant d'effacer la recherche`() {
         ouvrir(beaucoup(9)); val retours = appli.activite.onBackPressedDispatcher

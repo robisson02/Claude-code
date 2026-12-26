@@ -34,6 +34,8 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -289,6 +291,7 @@ fun Rangee(
  * Un champ de formulaire. [erreur] remplace [aide] et le signale à TalkBack. [filtre] : ce que le champ garde d'une frappe.
  * Pour un secret : KeyboardType.Password avec VisualTransformation.None, ou un clavier de chiffres. Le clavier ne
  * l'apprend et ne le corrige alors jamais. [secret] : TalkBack ne le lit pas à voix haute, et « Copier » le protège.
+ * Dans une liste (LazyColumn) : [ChampDeListe].
  */
 @Composable
 fun Champ(
@@ -308,8 +311,7 @@ fun Champ(
     fin: (@Composable () -> Unit)? = null,
 ) {
     var etat by remember { mutableStateOf(TextFieldValue(valeur, TextRange(valeur.length))) }
-    // Seulement quand l'appelant change le texte lui-même. Dans une liste, il rend ce qu'on tape avec un temps de retard :
-    // reprendre alors son ancienne valeur ferait perdre au clavier le mot en cours et le curseur.
+    // Seulement quand l'appelant change le texte lui-même : le reprendre à chaque lettre ferait perdre au clavier le mot en cours.
     remember(valeur) { if (etat.text != valeur) etat = TextFieldValue(valeur, TextRange(valeur.length)) }
     val pressePapiers = LocalClipboard.current
     val contexte = LocalContext.current
@@ -329,14 +331,31 @@ fun Champ(
             label = { Text(nom) }, textStyle = style, singleLine = uneLigne, shape = Rayon, trailingIcon = fin,
             isError = erreur != null, supportingText = (erreur ?: aide)?.let { { Paragraphe(it, style = LocalTextStyle.current) } },
             visualTransformation = apparence, keyboardOptions = clavier, keyboardActions = actions,
-            colors = OutlinedTextFieldDefaults.colors(
-                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                focusedBorderColor = Teintes.Or, focusedLabelColor = MaterialTheme.colorScheme.secondary,
-                cursorColor = MaterialTheme.colorScheme.secondary,
-            ),
+            colors = couleursDuChamp(),
         )
     }
 }
+
+/**
+ * Le même champ, pour une liste. Une liste se remesure parfois entre deux images (TalkBack, retour en haut) et rendrait alors à
+ * [Champ] le texte d'avant : la lettre suivante effacerait la dernière. Ici le texte vit dans [texte], hors de l'écran.
+ */
+@Composable
+fun ChampDeListe(
+    nom: String, texte: TextFieldState, modifier: Modifier = Modifier,
+    clavier: KeyboardOptions = KeyboardOptions.Default, valider: () -> Unit, fin: @Composable () -> Unit,
+) = OutlinedTextField(
+    texte, modifier.fillMaxWidth(), label = { Text(nom) }, lineLimits = TextFieldLineLimits.SingleLine, shape = Rayon,
+    textStyle = MaterialTheme.typography.bodyLarge, trailingIcon = fin, keyboardOptions = clavier, onKeyboardAction = { valider() },
+    colors = couleursDuChamp(),
+)
+
+@Composable
+private fun couleursDuChamp() = OutlinedTextFieldDefaults.colors(
+    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+    focusedBorderColor = Teintes.Or, focusedLabelColor = MaterialTheme.colorScheme.secondary,
+    cursorColor = MaterialTheme.colorScheme.secondary,
+)
 
 /** Le menu « Copier » d'un champ secret fait la même chose que le bouton de copie d'une fiche. */
 private class CopieDUnSecret(private val contexte: Context, private val vrai: Clipboard) : Clipboard by vrai {

@@ -9,6 +9,8 @@ import android.app.Application
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -49,7 +51,11 @@ class Session(app: Application) : AndroidViewModel(app) {
     // ----- la liste -----
 
     private var choisie by mutableStateOf<Categorie?>(null)
-    var recherche by mutableStateOf("")
+    /** Ce qui est écrit dans « Rechercher ». */
+    val saisie = TextFieldState()
+    var recherche
+        get() = saisie.text.toString()
+        set(texte) = saisie.setTextAndPlaceCursorAtEnd(texte)
     /** La fiche qui vient d'être enregistrée : la liste défile jusqu'à elle. */
     var aMontrer by mutableStateOf<String?>(null)
     var aideVue by mutableStateOf(memo.aideVue)

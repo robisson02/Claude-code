@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +36,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.paneTitle
@@ -89,7 +89,7 @@ fun EcranAccueil(session: Session, gardien: Gardien, clavier: EtatClavier = suiv
     val portee = rememberCoroutineScope()
     val liste = rememberLazyListState()
     BackHandler(recherche.isNotEmpty() && !WindowInsets.isImeVisible) { session.recherche = "" } // « Retour » ferme d'abord le clavier
-    LaunchedEffect(Unit) { snapshotFlow { session.recherche }.drop(1).collect { liste.scrollToItem(0) } }
+    LaunchedEffect(Unit) { snapshotFlow { session.recherche }.drop(1).collect { liste.requestScrollToItem(0) } }
     LaunchedEffect(session.aMontrer) {
         val rang = montrees.indexOfFirst { it.id == session.aMontrer }
         if (rang >= 0) {
@@ -121,17 +121,16 @@ fun EcranAccueil(session: Session, gardien: Gardien, clavier: EtatClavier = suiv
             }
             if (aider) item { Aide(session::aideComprise) }
             if (nombreuses) item("rechercher") {
-                Champ(
-                    "Rechercher", recherche, { session.recherche = it },
+                val touches = LocalSoftwareKeyboardController.current
+                ChampDeListe(
+                    "Rechercher", session.saisie,
                     Modifier.padding(start = Marge, top = 12.dp, end = Marge).repere("rechercher"),
                     clavier = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
-                    // la liste suit déjà la frappe : la loupe du clavier le ferme, pour la voir en entier
-                    actions = KeyboardActions(onSearch = { defaultKeyboardAction(ImeAction.Done) }),
-                    fin = {
-                        if (recherche.isEmpty()) Icon(painterResource(R.drawable.trousseau_chercher), null, Modifier.size(22.dp))
-                        else BoutonIcone(R.drawable.trousseau_fermer, "Effacer la recherche") { session.recherche = "" }
-                    },
-                )
+                    valider = { touches?.hide() }, // la liste suit déjà la frappe : la loupe du clavier le ferme, pour la voir en entier
+                ) {
+                    if (recherche.isEmpty()) Icon(painterResource(R.drawable.trousseau_chercher), null, Modifier.size(22.dp))
+                    else BoutonIcone(R.drawable.trousseau_fermer, "Effacer la recherche") { session.recherche = "" }
+                }
             }
             if (!cherche) stickyHeader(PASTILLES) {
                 Surface(color = MaterialTheme.colorScheme.background) {
